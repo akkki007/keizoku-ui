@@ -1,0 +1,123 @@
+---
+title: Music Widget
+description: A now-playing card with a spinning disc that stops upright under the pointer and opens into the full cover.
+---
+
+import { ComponentPreview } from "@/components/docs/component-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+import { MusicWidgetDemo } from "@/components/docs/demos/widgets-demo"
+
+# Music Widget
+
+What is playing, on a disc. Point at the disc to stop it, and press it to open
+the cover. Press again to put it back.
+
+<ComponentPreview
+  label="Music widget"
+  component={<MusicWidgetDemo />}
+  previewClassName="bg-[#f0f0f0] sm:min-h-[540px]"
+  code={`import { MusicWidget } from "@/components/block/music-widget"
+
+export function Demo() {
+  return (
+    <MusicWidget
+      title="Highest in the room"
+      artist="Travis scott"
+      cover="/covers/night-ridge.webp"
+      duration={146}
+      defaultElapsed={75}
+    />
+  )
+}`}
+/>
+
+The disc turns once every three and a quarter seconds. Under the pointer it
+unwinds to upright by the shorter way round, comes forward, and throws a deeper
+shadow. Opening it squares off the edge and dissolves the hub. The names printed
+on the cover stay one size while the artwork grows behind them.
+
+## Install using CLI
+
+<CLICommand componentName="music-widget" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
+
+<CodeBlock code="npm install gsap clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="music-widget">
+
+The second file, `lib/widget.tsx`, is the frame and motion code the widgets
+share. One copy serves all of them.
+
+</Step>
+
+## Fonts
+
+Text is set in Inter. The component does not load it. It reads `--font-inter`,
+then looks for the family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Inter } from "next/font/google"
+
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter" })
+
+<html className={inter.variable}>`} />
+
+## Usage
+
+### Following a player
+
+Left alone, the widget keeps its own time and waits while the disc is held. To
+follow a real player, pass `elapsed` and `playing`; the widget then shows exactly
+what it is given.
+
+<CodeBlock language="tsx" code={`<MusicWidget
+  title={track.title}
+  artist={track.artist}
+  cover={track.cover}
+  duration={track.duration}
+  elapsed={position}
+  playing={!paused}
+/>`} />
+
+### Covers
+
+Use square artwork, 1100px or more on a side. The middle of it is under the hub
+until the cover is open. If it already carries the artist and the title, set
+`caption={false}`.
+
+### Still frame
+
+Set `animated={false}` for a widget with no entrance and nothing that repeats.
+The cover still opens; it does so at once.
+
+## Props
+
+<PropsTable
+  caption="MusicWidget"
+  data={[
+    { prop: "title", type: "string", description: "The track." },
+    { prop: "artist", type: "string", description: "Who it is by." },
+    { prop: "cover", type: "string", description: "URL of square artwork." },
+    { prop: "duration", type: "number", description: "Length of the track, in seconds." },
+    { prop: "elapsed", type: "number", description: "Seconds played. Leave it out and the widget keeps its own time." },
+    { prop: "defaultElapsed", type: "number", defaultValue: "0", description: "Where the widget's own clock starts." },
+    { prop: "playing", type: "boolean", defaultValue: "true", description: "Stops the disc, the bars and the clock." },
+    { prop: "caption", type: "boolean", defaultValue: "true", description: "Prints the artist and the title on the cover." },
+    { prop: "onOpenChange", type: "(open: boolean) => void", description: "Called as the cover opens and closes." },
+    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
+    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
+  ]}
+/>
+
+## Notes
+
+- **The disc is one button.** Focus it from the keyboard and it stops, as it does under a pointer. Enter opens the cover.
+- **It does not play anything.** It shows what a player tells it.
+- **It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.
+- **Under `prefers-reduced-motion`** the disc does not turn, and the cover opens at once.

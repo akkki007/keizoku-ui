@@ -1,0 +1,133 @@
+---
+title: Bookmarks Widget
+description: A browser start page in one square, with a compass that follows the pointer and a row of overlapping sites.
+---
+
+import { ComponentPreview } from "@/components/docs/component-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+import { BookmarksWidgetDemo } from "@/components/docs/demos/widgets-demo"
+
+# Bookmarks Widget
+
+Saved sites and three quick actions. The compass needle follows the pointer.
+Point at a site to uncover it and read its name.
+
+<ComponentPreview
+  label="Bookmarks Widget"
+  component={<BookmarksWidgetDemo />}
+  previewClassName="bg-[#f0f0f0] sm:min-h-[540px]"
+  code={`import {
+  BehanceMark,
+  BookmarksWidget,
+  ChatGptMark,
+  DribbbleMark,
+  NotionMark,
+} from "@/components/block/bookmarks-widget"
+
+export function Demo() {
+  return (
+    <BookmarksWidget
+      bookmarks={[
+        { name: "ChatGPT", href: "https://chatgpt.com", mark: <ChatGptMark /> },
+        { name: "Dribbble", href: "https://dribbble.com", mark: <DribbbleMark /> },
+        { name: "Notion", href: "https://notion.so", mark: <NotionMark /> },
+        { name: "Behance", href: "https://behance.net", mark: <BehanceMark /> },
+      ]}
+      more={8}
+    />
+  )
+}`}
+/>
+
+The needle spins down to its heading, the row is dealt out from its first disc,
+and the buttons open from the middle. Pointing at a site moves only the discs to
+its right, so the one under the pointer stays put. Each button has a gesture: the
+microphone dips, the lens looks around, the hand waves. While the microphone is
+on, it fills like a level meter.
+
+## Install using CLI
+
+<CLICommand componentName="bookmarks-widget" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
+
+<CodeBlock code="npm install gsap clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="bookmarks-widget">
+
+The second file, `lib/widget.tsx`, is the frame and motion code the widgets
+share. One copy serves all of them.
+
+</Step>
+
+## Fonts
+
+Text is set in Inter. The component does not load it. It reads `--font-inter`,
+then looks for the family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Inter } from "next/font/google"
+
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter" })
+
+<html className={\`\${inter.variable}\`}>`} />
+
+## Usage
+
+### Sizing
+
+The widget fills its container up to 450px and scales as one object.
+
+<CodeBlock language="tsx" code={`<BookmarksWidget className="max-w-[340px]" {...props} />`} />
+
+### Marks
+
+A `mark` is any node that fills its disc: an `<img>`, an SVG, a letter. The ones
+in the example are exported from the same file.
+
+### Actions
+
+The buttons do nothing until told to. `onVoice` receives `true` when the
+microphone goes on and `false` when it goes off; you supply the listening.
+
+### Still frame
+
+Set `animated={false}` for a widget with no entrance and nothing that repeats.
+Its states still change when used; they do so at once.
+
+## Props
+
+<PropsTable
+  caption="BookmarksWidget"
+  data={[
+    { prop: "bookmarks", type: "Bookmark[]", description: "Up to five sit comfortably in the row." },
+    { prop: "more", type: "number", description: "How many are not shown. Adds the last disc." },
+    { prop: "moreHref", type: "string", description: "Makes the last disc a link." },
+    { prop: "label", type: "string", defaultValue: "\"Bookmarks\"", description: "The heading at rest." },
+    { prop: "onVoice", type: "(listening: boolean) => void", description: "Called as the microphone is switched on and off." },
+    { prop: "onSearch", type: "() => void", description: "Called by the search button." },
+    { prop: "onPrivacy", type: "() => void", description: "Called by the hand." },
+    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
+    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
+  ]}
+/>
+
+<PropsTable
+  caption="Bookmark"
+  data={[
+    { prop: "name", type: "string", description: "Read aloud, and shown in place of the heading." },
+    { prop: "href", type: "string", description: "Where the disc goes. Has to be unique." },
+    { prop: "mark", type: "React.ReactNode", description: "Fills the disc." },
+  ]}
+/>
+
+## Notes
+
+- **It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.
+- **The marks and the compass belong to other companies.** Use a mark only to link to the site it stands for.
+- **Under `prefers-reduced-motion`** the widget shows its still frame.

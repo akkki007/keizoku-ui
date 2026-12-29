@@ -10,6 +10,7 @@ import {
   FontsMark,
   NotionMark,
 } from "@/components/block/bookmarks-widget";
+import { MusicWidget } from "@/components/block/music-widget";
 import { ParcelWidget } from "@/components/block/parcel-widget";
 import { RunWidget } from "@/components/block/run-widget";
 import {
@@ -42,6 +43,21 @@ export function ParcelWidgetDemo({ animated }: DemoProps) {
   return (
     <div className={`${inter.variable} flex w-full justify-center`}>
       <ParcelWidget stage="transit" status={{ transit: "45 min" }} animated={animated} />
+    </div>
+  );
+}
+
+export function MusicWidgetDemo({ animated }: DemoProps) {
+  return (
+    <div className={`${inter.variable} flex w-full justify-center`}>
+      <MusicWidget
+        title="Highest in the room"
+        artist="Travis scott"
+        cover="/covers/night-ridge.webp"
+        duration={146}
+        defaultElapsed={75}
+        animated={animated}
+      />
     </div>
   );
 }

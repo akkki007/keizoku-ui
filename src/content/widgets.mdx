@@ -16,7 +16,7 @@ row of them on a home screen.
 
 ## What they have in common
 
-- **Each installs on its own.** One command, one component file. The newer four also bring `lib/widget.tsx`, which they share.
+- **Each installs on its own.** One command, one component file. All but Weather also bring `lib/widget.tsx`, which they share.
 - **They scale as one object.** Everything inside is a multiple of the widget's width, so there are no breakpoints to think about.
 - **They wait to be seen.** The entrance plays when the widget scrolls into view, and anything that repeats stops when it leaves.
 - **They have a still frame.** `animated={false}` and `prefers-reduced-motion` both give you the finished drawing.

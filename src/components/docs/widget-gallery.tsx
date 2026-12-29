@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { WeatherWidgetDemo } from "./demos/weather-widget-demo";
 import {
   BookmarksWidgetDemo,
+  MusicWidgetDemo,
   ParcelWidgetDemo,
   RunWidgetDemo,
   WalletWidgetDemo,
@@ -19,6 +20,7 @@ const WIDGETS: { name: string; href: string; about: string; demo: ReactNode }[] 
     demo: <BookmarksWidgetDemo />,
   },
   { name: "Wallet", href: "/docs/wallet-widget", about: "Check a balance", demo: <WalletWidgetDemo /> },
+  { name: "Music", href: "/docs/music-widget", about: "Open the cover", demo: <MusicWidgetDemo /> },
   { name: "Weather", href: "/docs/weather-widget", about: "See the next hours", demo: <WeatherWidgetDemo /> },
 ];
 

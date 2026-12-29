@@ -1,0 +1,124 @@
+---
+title: Effort Slider
+description: A stepped slider for how hard a model should think, with a last stop that fills the track with stars.
+---
+
+import { ComponentPreview } from "@/components/docs/component-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+import { EffortSliderDemo } from "@/components/docs/demos/effort-slider-demo"
+
+# Effort Slider
+
+Pick how hard something should think. Drag it, press a stop, or use the arrow
+keys. Go all the way to the end.
+
+<ComponentPreview
+  label="Effort slider"
+  component={<EffortSliderDemo />}
+  previewClassName="bg-[#111111]"
+  code={`import { EffortSlider } from "@/components/ui/effort-slider"
+
+export function Demo() {
+  return (
+    <EffortSlider
+      className="text-[18px]"
+      help="More effort takes longer and thinks further."
+      onValueChange={(value, level) => console.log(value, level)}
+    />
+  )
+}`}
+/>
+
+The name of the level changes a letter at a time. The last stop is a different
+place: the track turns into a field of stars that hold a colour and then jump to
+another, the brain changes with it, and the card takes a small knock as it lands.
+
+## Install using CLI
+
+<CLICommand componentName="effort-slider" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
+
+<CodeBlock code="npm install gsap clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="effort-slider">
+
+The stars and the rays are drawn on two canvases from the source, so there is
+no image to host.
+
+</Step>
+
+## Fonts
+
+Text is set in Inter. The component does not load it. It reads `--font-inter`,
+then looks for the family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Inter } from "next/font/google"
+
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter" })
+
+<html className={inter.variable}>`} />
+
+## Usage
+
+### Your own levels
+
+Any number of stops, least first. The last one is the galaxy unless you set
+`galaxy={false}`.
+
+<CodeBlock language="tsx" code={`<EffortSlider
+  label="Quality"
+  levels={["Draft", "Good", "Best"]}
+  recommended={1}
+  low="Quick"
+  high="Careful"
+  galaxy={false}
+/>`} />
+
+### Controlled
+
+<CodeBlock language="tsx" code={`const [effort, setEffort] = useState(2)
+
+<EffortSlider value={effort} onValueChange={setEffort} />`} />
+
+### Sizing
+
+Everything is in ems of the root, so one font size scales the whole control. It
+is 13px by default, which makes a card 225px wide.
+
+<CodeBlock language="tsx" code={`<EffortSlider className="text-[16px]" />`} />
+
+## Props
+
+<PropsTable
+  caption="EffortSlider"
+  data={[
+    { prop: "levels", type: "string[]", defaultValue: "Low, Medium, High, Extra, Max, Galaxy", description: "One name per stop, from least to most. Names have to be unique." },
+    { prop: "value", type: "number", description: "The stop it is on, counted from zero." },
+    { prop: "defaultValue", type: "number", defaultValue: "1", description: "Where it starts when you are not controlling it." },
+    { prop: "onValueChange", type: "(value: number, level: string) => void", description: "Called with the stop and its name." },
+    { prop: "recommended", type: "number | null", defaultValue: "1", description: "The stop to point out underneath. Null for none." },
+    { prop: "label", type: "string", defaultValue: "\"Effort\"", description: "Names the control, for everyone." },
+    { prop: "low", type: "string", defaultValue: "\"Faster\"", description: "What the left end means." },
+    { prop: "high", type: "string", defaultValue: "\"Smarter\"", description: "What the right end means." },
+    { prop: "help", type: "string", description: "Explains the setting. Adds the question mark." },
+    { prop: "galaxy", type: "boolean", defaultValue: "true", description: "Set false and the last stop is a stop like any other." },
+    { prop: "name", type: "string", description: "Submits the stop with a form." },
+    { prop: "disabled", type: "boolean", defaultValue: "false", description: "Fades the control and takes it out of use." },
+    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false and changes happen at once." },
+    { prop: "className", type: "string", description: "Merged onto the card. Set a font size here to scale it." },
+  ]}
+/>
+
+## Notes
+
+- **It is a range input underneath.** Arrow keys, Home and End, touch and forms work as they do for any other. A screen reader hears the name of the level, not its number.
+- **It is dark in both themes.** The stars need the dark, so the control does not read your tokens.
+- **It rests off screen.** The canvases stop drawing when the slider scrolls away, and do not run at all before the last stop.
+- **Under `prefers-reduced-motion`** the stars appear and hold still, and nothing shakes.

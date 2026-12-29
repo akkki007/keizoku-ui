@@ -26,6 +26,11 @@ const meta = {
   socials: "Socials",
   "---5": {
     type: "separator",
+    title: "Controls",
+  },
+  "effort-slider": "Effort Slider",
+  "---6": {
+    type: "separator",
     title: "Widgets",
   },
   widgets: "All widgets",
@@ -33,6 +38,7 @@ const meta = {
   "parcel-widget": "Parcel Widget",
   "bookmarks-widget": "Bookmarks Widget",
   "wallet-widget": "Wallet Widget",
+  "music-widget": "Music Widget",
   "weather-widget": "Weather Widget",
 };
 

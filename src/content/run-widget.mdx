@@ -1,0 +1,110 @@
+---
+title: Run Widget
+description: A streak counter with a dot for every day, a number you can wind back, and a ring that logs today.
+---
+
+import { ComponentPreview } from "@/components/docs/component-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+import { RunWidgetDemo } from "@/components/docs/demos/widgets-demo"
+
+# Run Widget
+
+How many days in a row, and a dot for each. Run the pointer along the dots to
+wind the count back to any day. Press the ringed dot to log today.
+
+<ComponentPreview
+  label="Run Widget"
+  component={<RunWidgetDemo />}
+  previewClassName="bg-[#f0f0f0] sm:min-h-[540px]"
+  code={`import { useState } from "react"
+import { RunWidget } from "@/components/block/run-widget"
+
+export function Demo() {
+  const [streak, setStreak] = useState(24)
+  return (
+    <RunWidget
+      label="Morning run"
+      streak={streak}
+      onLog={() => setStreak(streak + 1)}
+    />
+  )
+}`}
+/>
+
+The runner comes in from the edge, the digits roll, and the dots fill in the
+order they were earned. Today's ring redraws itself every few seconds for as
+long as it is empty. Logging a day sends a wave through the dots, starting from
+the new one. The runner strides while the pointer is on the widget.
+
+## Install using CLI
+
+<CLICommand componentName="run-widget" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
+
+<CodeBlock code="npm install gsap clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="run-widget">
+
+The second file, `lib/widget.tsx`, is the frame and motion code the widgets
+share. One copy serves all of them.
+
+</Step>
+
+## Fonts
+
+The label is set in Outfit and the number in Rethink Sans. The component does
+not load them. It reads `--font-outfit` and `--font-rethink-sans`, then looks for
+the families by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Outfit, Rethink_Sans } from "next/font/google"
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" })
+const rethinkSans = Rethink_Sans({ subsets: ["latin"], variable: "--font-rethink-sans" })
+
+<html className={\`\${outfit.variable} \${rethinkSans.variable}\`}>`} />
+
+## Usage
+
+### Sizing
+
+The widget fills its container up to 450px and scales as one object.
+
+<CodeBlock language="tsx" code={`<RunWidget className="max-w-[340px]" {...props} />`} />
+
+### Logging a day
+
+`streak` is yours to keep. Pass `onLog` and the ring becomes a button; raise
+`streak` in response. Without `onLog` the ring is only a marker.
+
+### Still frame
+
+Set `animated={false}` for a widget with no entrance and nothing that repeats.
+Its states still change when used; they do so at once.
+
+## Props
+
+<PropsTable
+  caption="RunWidget"
+  data={[
+    { prop: "streak", type: "number", description: "Days so far. A new value rolls in." },
+    { prop: "label", type: "string", defaultValue: "\"Morning run\"", description: "What the streak is of." },
+    { prop: "goal", type: "number", defaultValue: "33", description: "Dots drawn, up to 33." },
+    { prop: "unit", type: "React.ReactNode", defaultValue: "days in a row", description: "Set beside the number, on two lines." },
+    { prop: "onLog", type: "() => void", description: "Makes today's ring a button." },
+    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
+    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
+  ]}
+/>
+
+## Notes
+
+- **It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.
+- **Winding back is for the pointer.** A screen reader hears the streak and the goal as one sentence instead.
+- **Under `prefers-reduced-motion`** the widget shows its still frame.

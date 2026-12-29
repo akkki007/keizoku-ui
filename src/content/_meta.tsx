@@ -28,6 +28,11 @@ const meta = {
     type: "separator",
     title: "Widgets",
   },
+  widgets: "All widgets",
+  "run-widget": "Run Widget",
+  "parcel-widget": "Parcel Widget",
+  "bookmarks-widget": "Bookmarks Widget",
+  "wallet-widget": "Wallet Widget",
   "weather-widget": "Weather Widget",
 };
 

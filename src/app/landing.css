@@ -1,0 +1,142 @@
+/* Landing-page motion. Everything here animates from a hidden or displaced
+   state to the resting one, so with animations off the page is complete. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing-rise) {
+    scroll-behavior: smooth;
+  }
+
+  /* Blocks are filled from the ground up. */
+  .landing-rise {
+    animation: landing-rise 480ms var(--k-ease-travel) both;
+  }
+
+  /* A panel is uncovered, never faded. */
+  .landing-wipe {
+    animation: landing-wipe var(--k-dur-3) var(--k-ease-travel) both;
+  }
+
+  /* A daruma rocks and always rights itself. */
+  .landing-wobble {
+    transform-origin: 50% 100%;
+    animation: landing-wobble 7s ease-in-out 1s infinite;
+  }
+
+  .landing-lower {
+    animation: landing-lower 640ms var(--k-ease-travel) 240ms both;
+  }
+
+  /* The fan opens, then shuts and opens again now and then. */
+  .landing-fan {
+    transform-origin: 50% 100%;
+    animation: landing-fan 9s steps(4, end) infinite;
+  }
+
+  .landing-turn {
+    animation: landing-turn 12s var(--k-ease-travel) 2s infinite;
+  }
+
+  .landing-step {
+    animation: landing-step 2.8s steps(1, end) infinite;
+  }
+
+  .landing-swim {
+    animation: landing-swim 26s linear infinite;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes landing-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes landing-wobble {
+  0%,
+  16%,
+  100% {
+    rotate: 0deg;
+  }
+  3% {
+    rotate: -11deg;
+  }
+  7% {
+    rotate: 7deg;
+  }
+  11% {
+    rotate: -3deg;
+  }
+}
+
+@keyframes landing-lower {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes landing-fan {
+  0%,
+  88%,
+  100% {
+    scale: 1 1;
+  }
+  94% {
+    scale: 0.2 1;
+  }
+}
+
+@keyframes landing-turn {
+  0%,
+  20% {
+    rotate: 0deg;
+  }
+  25%,
+  45% {
+    rotate: 90deg;
+  }
+  50%,
+  70% {
+    rotate: 180deg;
+  }
+  75%,
+  95% {
+    rotate: 270deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@keyframes landing-step {
+  0% {
+    background-color: #ffaf02;
+  }
+  14% {
+    background-color: #ff5228;
+  }
+}
+
+/* The sprite faces left, so that is the way it swims. */
+@keyframes landing-swim {
+  0% {
+    translate: 0 0;
+  }
+  28% {
+    translate: calc(-19vw - 100%) 0;
+  }
+  28.01% {
+    translate: 82vw 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}

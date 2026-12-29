@@ -9,10 +9,9 @@ import { SearchTrigger } from "./command-menu";
  * real <aside> rather than floated over it with coordinate maths that would
  * have to track the centred content column.
  *
- * The element is server-rendered by Nextra, so it is already in the document
- * at hydration — reading it during render rather than from an effect means
- * the trigger appears on the first client paint. docs.css reserves the strip
- * it sits in regardless, so the page list never shifts. */
+ * Render it from the page, beside the wrapper that renders the sidebar, so
+ * both hydrate in one commit and the element is React's by the time this
+ * reads it. docs.css reserves the strip it sits in, so the list never shifts. */
 const subscribe = () => () => {};
 const getSidebar = () => document.querySelector<HTMLElement>("aside.nextra-sidebar");
 

@@ -8,7 +8,7 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem
       /* A theme flip changes colour, background and border on nearly
          every element at once. Without this, every transition on those

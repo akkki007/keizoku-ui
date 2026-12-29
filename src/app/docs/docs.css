@@ -199,38 +199,3 @@
   height: 60px;
   padding-inline: 16px;
 }
-
-/* The palette. Radix drives the state attributes cmdk's dialog renders, so
-   the overlay resolves and the panel travels — no blur on the way in, and
-   no scale. */
-@keyframes keizoku-cmd-overlay-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes keizoku-cmd-panel-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 8px);
-  }
-}
-
-.keizoku-cmd-overlay[data-state="open"] {
-  animation: keizoku-cmd-overlay-in var(--k-dur-2) var(--k-ease-travel);
-}
-
-.keizoku-cmd-panel[data-state="open"] {
-  animation: keizoku-cmd-panel-in var(--k-dur-2) var(--k-ease-travel);
-}
-
-/* A framed surface, not an elevated one: the ring reads as an edge rather
-   than as a drop shadow ranking it above the page. */
-.keizoku-cmd-panel {
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-.keizoku-cmd-panel [cmdk-list] {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}

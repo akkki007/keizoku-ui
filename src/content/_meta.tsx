@@ -24,6 +24,11 @@ const meta = {
     title: "Links & Media",
   },
   socials: "Socials",
+  "---5": {
+    type: "separator",
+    title: "Widgets",
+  },
+  "weather-widget": "Weather Widget",
 };
 
 export default meta;

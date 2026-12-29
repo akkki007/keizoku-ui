@@ -1,159 +1,77 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { useCallback, useRef } from "react";
-import { cn } from "@/lib/utils";
+import { Pixel, PixelIcon } from "./pixel";
 
-const MotionLink = motion.create(Link);
-
-const HEADLINE = ["Components", "with", "staying", "power"];
-
+/* Every block is a multiple of the side column, so the composition scales
+   from one value. Entrances are CSS: the page is finished without script. */
 export function Hero() {
-  const reduced = useReducedMotion();
-  const spotlightRef = useRef<HTMLDivElement>(null);
-
-  // Written straight to CSS custom properties so the glow never
-  // triggers a React render on pointer move.
-  const handlePointerMove = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      const node = spotlightRef.current;
-      if (!node || event.pointerType !== "mouse") return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      node.style.setProperty("--x", `${event.clientX - rect.left}px`);
-      node.style.setProperty("--y", `${event.clientY - rect.top}px`);
-      node.style.opacity = "1";
-    },
-    [],
-  );
-
-  const handlePointerLeave = useCallback(() => {
-    const node = spotlightRef.current;
-    if (node) node.style.opacity = "0";
-  }, []);
-
-  // Restrained entrance: a short rise and a light defocus, no
-  // overshoot. Every curve is ease-out — nothing springs back.
-  const container: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: reduced ? 0 : 0.055 } },
-  };
-
-  const rise: Variants = {
-    hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 8, filter: "blur(4px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: reduced ? 0.2 : 0.55, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
-    <section
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="grain relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-background"
-    >
-      {/* A single soft glow, drifting slowly. One shape, not a scene.
-          Weight comes from --hero-glow so it reads the same against
-          paper as it does against obsidian. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div
-          className="animate-drift absolute left-1/2 top-[38%] h-[52vmax] w-[52vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-shu-500 blur-[160px]"
-          style={{ opacity: "var(--hero-glow)" }}
-        />
+    <section className="relative isolate h-[560px] overflow-hidden border-b border-border [--col:44px] sm:[--col:88px] lg:h-[652px] lg:[--col:120px]">
+      {/* Drawn structure: two columns and one quarter arc. */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <span className="absolute inset-y-0 left-[var(--col)] w-px bg-border" />
+        <span className="absolute inset-y-0 right-[var(--col)] w-px bg-border" />
+        <span className="absolute -left-[474px] -top-[749px] size-[948px] rounded-full border border-border" />
+        <Node className="left-[calc(var(--col)-1.5px)] top-[182px] max-lg:hidden" />
+        <Node className="left-[calc(var(--col)-1.5px)] top-[409px]" />
+        <Node className="right-[calc(var(--col)-1.5px)] top-[409px]" />
       </div>
 
-      {/* Cursor glow. Pointer devices only; opacity is toggled
-          imperatively so it costs nothing while idle. */}
-      <div
-        ref={spotlightRef}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-700 [background:radial-gradient(460px_circle_at_var(--x,50%)_var(--y,50%),color-mix(in_oklab,var(--shu-400)_var(--hero-cursor-glow),transparent),transparent_68%)]"
-      />
+      {/* Left: gold on vermilion, with the daruma on top. */}
+      <div aria-hidden className="absolute bottom-0 left-0">
+        <Pixel
+          name="daruma"
+          className="landing-wobble mx-auto w-[calc(var(--col)*0.46)]"
+        />
+        <div className="landing-rise h-[calc(var(--col)*0.835)] w-[var(--col)] bg-[#ffaf02] [animation-delay:200ms]" />
+        <div className="landing-rise size-[var(--col)] bg-[#ff5228]" />
+        <div className="landing-rise absolute bottom-0 left-full size-[calc(var(--col)/2)] bg-[#ffaf02] [animation-delay:320ms]" />
+      </div>
+      <Pixel name="torii" className="absolute bottom-0 left-[calc(var(--col)*1.66)] w-[calc(var(--col)*0.38)]" />
 
-      {/* Vignette, so the glow never reaches the edges. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(110%_80%_at_50%_40%,transparent_20%,var(--background)_88%)]"
-      />
+      {/* Right: a diamond that turns a quarter at a time. */}
+      <div aria-hidden className="absolute bottom-0 right-0">
+        <div className="landing-turn size-[var(--col)]">
+          <div className="landing-rise size-full bg-[#ff5228] [animation-delay:320ms] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" />
+        </div>
+        <div className="landing-rise size-[var(--col)] bg-[#ff5228] [animation-delay:120ms]" />
+      </div>
+      <Pixel name="pagoda" className="absolute bottom-0 left-[78%] w-[calc(var(--col)*0.36)] max-sm:hidden" />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-24 text-center"
-      >
-        <MotionLink
-          variants={rise}
-          href="/docs/introduction"
-          className="group inline-flex items-center gap-2.5 rounded-full border border-border px-3.5 py-1.5 text-[13px] text-meta transition-colors duration-200 hover:border-border hover:text-muted-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-shu-500" />
-          継続 · v0.1 alpha
-          <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-            →
-          </span>
-        </MotionLink>
+      {/* A lantern let down from the bar. */}
+      <div aria-hidden className="landing-lower absolute left-[76.6%] top-0 flex -translate-x-1/2 flex-col items-center">
+        <span className="h-5 w-0.5 bg-foreground lg:h-8" />
+        <Pixel name="lantern" className="w-7 lg:w-8" />
+      </div>
 
-        <h1 className="mt-8 text-balance text-[clamp(2.75rem,7.5vw,5rem)] font-medium leading-[1.05] tracking-[-0.05em] text-foreground">
-          {HEADLINE.map((word, i) => (
-            <motion.span
-              key={word}
-              variants={rise}
-              className={cn(
-                "mr-[0.22em] inline-block",
-                /* Instrument Serif runs small and light beside Geist at
-                   the same size, so the accent word is nudged up a step
-                   and given back a little tracking. */
-                i === 0 &&
-                  "font-serif text-[1.08em] font-normal tracking-[-0.035em]",
-              )}
-            >
-              {word}
-              {/* The one accent on the page. */}
-              {i === HEADLINE.length - 1 && (
-                <span className="text-shu-500">.</span>
-              )}
-            </motion.span>
-          ))}
+      <div className="flex h-full flex-col items-center px-[calc(var(--col)+12px)] pt-[150px] text-center sm:pt-[170px] lg:pt-[209px]">
+        <h1 className="font-display text-[clamp(2.3rem,10.4vw,4rem)] font-medium leading-none tracking-[-0.05em] sm:text-[clamp(3.5rem,6.67vw,6rem)] sm:leading-[0.985]">
+          Components{" "}
+          <Pixel
+            name="fan"
+            className="landing-fan inline-block h-[0.72em] w-auto align-[-0.03em]"
+          />{" "}
+          with <br className="max-sm:hidden" />
+          staying power.
         </h1>
 
-        <motion.p
-          variants={rise}
-          className="mt-6 max-w-lg text-pretty text-[17px] leading-relaxed text-muted-foreground"
+        <Link
+          href="/docs/weather-widget"
+          className="group mt-auto mb-10 flex h-12 items-center gap-2.5 rounded-lg border border-border bg-background pl-1 pr-3 text-[15px] font-medium transition-colors duration-[var(--k-dur-1)] hover:border-foreground/25"
         >
-          A React component library for interfaces that earn a second look.
-          Built on Tailwind CSS v4, shipped as source you own.
-        </motion.p>
-
-        <motion.div
-          variants={rise}
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
-        >
-          <Link
-            href="/docs/socials"
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
-          >
-            Browse components
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-              →
-            </span>
-          </Link>
-
-          <Link
-            href="/docs"
-            className="inline-flex items-center rounded-full border border-border px-6 py-3 text-[15px] font-medium text-muted-foreground transition-colors duration-200 hover:border-border hover:text-foreground active:scale-[0.98]"
-          >
-            Documentation
-          </Link>
-        </motion.div>
-
-        <motion.p variants={rise} className="mt-14 text-[13px] text-meta">
-          Next.js 16 · React 19 · Tailwind v4 · MIT
-        </motion.p>
-      </motion.div>
+          <span className="grid size-[38px] place-items-center rounded-md bg-[#1a1a18] text-white">
+            <PixelIcon name="cloud" className="h-3" />
+          </span>
+          New: Weather Widget
+          <PixelIcon
+            name="chevron"
+            className="ml-1 transition-transform duration-[var(--k-dur-2)] ease-[var(--k-ease-travel)] group-hover:translate-x-1"
+          />
+        </Link>
+      </div>
     </section>
   );
+}
+
+function Node({ className }: { className: string }) {
+  return <span className={`absolute size-1 bg-foreground ${className}`} />;
 }

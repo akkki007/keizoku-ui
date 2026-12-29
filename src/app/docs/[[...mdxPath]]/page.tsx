@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { generateStaticParamsFor, importPage } from "nextra/pages";
 import { useMDXComponents as getMDXComponents } from "@/mdx-components";
+import { SidebarSearch } from "@/components/docs/sidebar-search";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ mdxPath?: string[] }> };
@@ -63,10 +64,16 @@ export default async function DocsPage({ params }: PageProps) {
   if (!resolved.mdxPath?.length) redirect("/docs/introduction");
   const { default: MDXContent, toc, metadata, sourceCode } = await importPage(resolved.mdxPath);
   return (
-    <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
-      <div id="main-content" tabIndex={-1}>
-        <MDXContent params={resolved} />
-      </div>
-    </Wrapper>
+    <>
+      <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
+        <div id="main-content" tabIndex={-1}>
+          <MDXContent params={resolved} />
+        </div>
+      </Wrapper>
+      {/* Here rather than in the layout: the wrapper renders the sidebar this
+          portals into, and the layout hydrates first. Filling the sidebar
+          before React has claimed it is a hydration mismatch. */}
+      <SidebarSearch />
+    </>
   );
 }

@@ -29,6 +29,18 @@ const meta = {
     title: "Controls",
   },
   "effort-slider": "Effort Slider",
+  "file-attachments": "File Attachments",
+  "---cards": {
+    type: "separator",
+    title: "Cards",
+  },
+  "place-card": "Place Card",
+  "---sections": {
+    type: "separator",
+    title: "Sections",
+  },
+  "pricing-section": "Pricing Section",
+  "sign-up": "Sign Up",
   "---6": {
     type: "separator",
     title: "Widgets",

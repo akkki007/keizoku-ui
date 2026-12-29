@@ -1,0 +1,91 @@
+---
+title: Sign Up
+description: A split page with a picture on one side and an email form on the other.
+---
+
+import { BlockPreview } from "@/components/docs/block-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+
+# Sign Up
+
+A whole page: half a picture, half a form.
+
+<BlockPreview name="sign-up" title="Sign up" height={900} />
+
+The form checks the address, waits for whatever you return, and then says where
+to look. On a small screen the picture goes and the form has the page.
+
+## Install using CLI
+
+<CLICommand componentName="sign-up" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install clsx tailwind-merge">
+
+<CodeBlock code="npm install clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="sign-up">
+
+The marks are in the source. The picture loads from this site until you host it
+yourself.
+
+</Step>
+
+## Fonts
+
+Text is set in Plus Jakarta Sans. The component does not load it. It reads
+`--font-plus-jakarta-sans`, then looks for the family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Plus_Jakarta_Sans } from "next/font/google"
+
+const font = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta-sans" })
+
+<html className={font.variable}>`} />
+
+## Usage
+
+### Sending the link
+
+Return a promise from `onEmail` and the button waits for it. Throw, and the
+message is shown under the field.
+
+<CodeBlock language="tsx" code={`<SignUp
+  onEmail={async (email) => {
+    const response = await fetch("/api/sign-up", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    })
+    if (!response.ok) throw new Error("That address is already in use.")
+  }}
+  onGitHub={() => signIn("github")}
+/>`} />
+
+## Props
+
+<PropsTable
+  caption="SignUp"
+  data={[
+    { prop: "brand", type: "string", defaultValue: "\"Acme Inc\"", description: "Over the picture, top left." },
+    { prop: "logo", type: "React.ReactNode", description: "Beside the brand. A command mark if left out." },
+    { prop: "title", type: "string", defaultValue: "\"Create an account\"", description: "The heading." },
+    { prop: "description", type: "string", description: "Under the heading." },
+    { prop: "image", type: "string", description: "Fills the left half." },
+    { prop: "quote", type: "{ text, author }", description: "Over the picture, at the foot." },
+    { prop: "onEmail", type: "(email: string) => void | Promise<void>", description: "Sends the link. Throw to show a message." },
+    { prop: "onGitHub", type: "() => void", description: "Called by the GitHub button." },
+    { prop: "loginHref", type: "string", defaultValue: "\"#\"", description: "Where Login goes." },
+    { prop: "termsHref", type: "string", defaultValue: "\"#\"", description: "Terms of Service." },
+    { prop: "privacyHref", type: "string", defaultValue: "\"#\"", description: "Privacy Policy." },
+    { prop: "className", type: "string", description: "Merged onto the outer element." },
+  ]}
+/>
+
+## Notes
+
+- **It reads your tokens.** The form uses `background`, `primary`, `input` and the rest, so it arrives in your colours. The preview shows shadcn's neutral ones.
+- **It renders a `<main>`.** Use it as the page, not inside another one.

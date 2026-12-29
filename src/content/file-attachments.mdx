@@ -1,0 +1,125 @@
+---
+title: File Attachments
+description: A drop zone with rows for files and links, a voice note you can play, and picture thumbnails.
+---
+
+import { ComponentPreview } from "@/components/docs/component-preview"
+import { CLICommand } from "@/components/docs/cli-command"
+import { CodeBlock, Step } from "@/components/docs/code-block"
+import { PropsTable } from "@/components/docs/props-table"
+import { FileAttachmentsDemo } from "@/components/docs/demos/block-demos"
+
+# File Attachments
+
+Drop files on it, or click to browse. Pictures become thumbnails, audio becomes
+a voice note, and everything else becomes a row.
+
+<ComponentPreview
+  label="File attachments"
+  component={<FileAttachmentsDemo />}
+  previewClassName="bg-[#f2f2f2] sm:min-h-[820px]"
+  code={`import { FileAttachments } from "@/components/block/file-attachments"
+
+export function Demo() {
+  return (
+    <FileAttachments
+      className="max-w-[35.6em] text-[16px]"
+      onFiles={(files) => upload(files)}
+      defaultAttachments={[
+        { id: "cv", name: "CV-attachment032.pdf", kind: "file", detail: "32.4MB" },
+        { id: "site", name: "CV-untitled-attachment.com", kind: "link", detail: "Wen" },
+        { id: "voice", name: "Voice note", kind: "audio", duration: 83, position: 12 },
+        { id: "poppies", name: "Poppies.jpg", kind: "image", detail: "324 KB", src: "/poppies.webp" },
+      ]}
+    />
+  )
+}`}
+/>
+
+The dashes march while you point at the drop zone, and hurry while a file is
+over it. A row folds away when it is removed. The voice note plays its source,
+or keeps its own time when it has none, and its wave can be dragged.
+
+## Install using CLI
+
+<CLICommand componentName="file-attachments" />
+
+## Install manually
+
+<Step step={1} title="Install dependencies" copyText="npm install clsx tailwind-merge">
+
+<CodeBlock code="npm install clsx tailwind-merge" />
+
+</Step>
+
+<Step step={2} title="Copy the source" source="file-attachments">
+
+There is nothing else to host: the icons and the wave are in the source.
+
+</Step>
+
+## Fonts
+
+Text is set in Inter. The component does not load it. It reads
+`--font-inter`, then looks for the family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Inter } from "next/font/google"
+
+const font = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter" })
+
+<html className={font.variable}>`} />
+
+## Usage
+
+### Uploading
+
+The component lists files; it does not send them anywhere. `onFiles` hands you
+the real `File` objects as they arrive, and `onAttachmentsChange` tells you the
+list each time it changes.
+
+### Limits
+
+Files over `maxSize` are refused and the reader is told. `accept` narrows the
+file picker, as it does on any file input. It does not check what is dropped, so
+check again on the server.
+
+### Sizing
+
+Everything is in ems of the root, so one font size scales the lot. The width is
+the container's.
+
+<CodeBlock language="tsx" code={`<FileAttachments className="max-w-[420px] text-[13px]" />`} />
+
+## Props
+
+<PropsTable
+  caption="FileAttachments"
+  data={[
+    { prop: "defaultAttachments", type: "Attachment[]", defaultValue: "[]", description: "What is already attached." },
+    { prop: "onFiles", type: "(files: File[]) => void", description: "Handed the real files, to upload." },
+    { prop: "onAttachmentsChange", type: "(attachments: Attachment[]) => void", description: "Called with the whole list each time it changes." },
+    { prop: "maxSize", type: "number", defaultValue: "500", description: "Largest file taken, in megabytes." },
+    { prop: "accept", type: "string", description: "What the file picker offers, such as image/*,.pdf." },
+    { prop: "title", type: "string", defaultValue: "\"Attachments\"", description: "The heading over the list." },
+    { prop: "className", type: "string", description: "Merged onto the outer element." },
+  ]}
+/>
+
+<PropsTable
+  caption="Attachment"
+  data={[
+    { prop: "id", type: "string", description: "Has to be unique." },
+    { prop: "name", type: "string", description: "The file name, or the address of a link." },
+    { prop: "kind", type: "\"file\" | \"link\" | \"media\" | \"audio\" | \"image\"", description: "Media is a picture shown as a row; image is a thumbnail." },
+    { prop: "detail", type: "string", description: "Shown as given: a size, or a day." },
+    { prop: "src", type: "string", description: "Where it is. Rows link to it, audio plays it." },
+    { prop: "duration", type: "number", description: "Length of a voice note, in seconds." },
+    { prop: "position", type: "number", description: "Where a voice note starts, in seconds." },
+  ]}
+/>
+
+## Notes
+
+- **The drop zone is a file input.** Tab to it and press Space to browse.
+- **It is light in both themes.** It has its own finish and does not read your tokens.
+- **Under `prefers-reduced-motion`** the dashes hold still and rows come and go at once.

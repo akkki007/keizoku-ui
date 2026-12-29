@@ -6,6 +6,11 @@ const config = [
   ...coreWebVitals,
   ...typescript,
   {
+    // Installed into projects that may not be Next.js, so a plain <img>.
+    files: ["src/components/block/**", "src/components/ui/**"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
+  {
     ignores: [
       ".next/**",
       "node_modules/**",

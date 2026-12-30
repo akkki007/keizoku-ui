@@ -1,0 +1,75 @@
+---
+title: Folder Card
+description: A frosted glass folder that leans open under the pointer and lifts what is inside.
+---
+
+<Preview name="folder-card" />
+
+## Installation
+
+<Install name="folder-card" />
+
+### Fonts
+
+The title is set in Plus Jakarta Sans and the second line in Space Mono. The
+component does not load them. It reads `--font-plus-jakarta-sans` and
+`--font-space-mono`, then looks for each family by name, then falls back to the
+system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google"
+
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta-sans" })
+const mono = Space_Mono({ subsets: ["latin"], weight: "400", variable: "--font-space-mono" })
+
+<html className={\`\${sans.variable} \${mono.variable}\`}>`} />
+
+## Usage
+
+Point at a folder and the glass leans out, the picture comes up and drifts
+against the pointer. Press it to hold it open.
+
+<Example name="folder-card" />
+
+The glass is one outline of six corners. Closed and open are the same path with
+its corners moved, so the blur, the edge and the shadow all follow it, and
+leaving halfway turns it round from where it is.
+
+### Dark
+
+Stands ajar, with room for a second line beside the tab.
+
+<CodeBlock language="tsx" code={`<FolderCard variant="dark" title="My Files" meta="Wed 19 Aug" image={cover} />`} />
+
+### Archive
+
+Has a sheet of paper in it, which rises further than the picture.
+
+<CodeBlock language="tsx" code={`<FolderCard
+  variant="archive"
+  title="Archives"
+  image={cover}
+  action={<FolderMore label="Archive options" onClick={openMenu} />}
+/>`} />
+
+### As a link
+
+Give it an `href` and the whole folder goes there. Its button stays a button.
+
+### Sizing
+
+It fills its container up to 510px, and everything in it scales together. Pass a
+`max-w-*` class to change the limit.
+
+<Notes name="folder-card" />
+
+## Anatomy
+
+<Anatomy name="folder-card" />
+
+## API
+
+<Api name="folder-card" />
+
+## Keyboard
+
+<Keyboard name="folder-card" />

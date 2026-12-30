@@ -1,7 +1,9 @@
 ---
 title: Music Widget
-description: A now-playing card with a spinning disc that stops upright under the pointer and opens into the full cover.
+description: A now-playing card with a spinning disc that opens into the full cover, and a wide player with a running wave.
 ---
+
+<Preview name="music-widget" demo="music-widget-player" />
 
 <Preview name="music-widget" />
 
@@ -31,6 +33,37 @@ The disc turns once every three and a quarter seconds. Under the pointer it
 unwinds to upright by the shorter way round, comes forward, and throws a deeper
 shadow. Opening it squares off the edge and dissolves the hub. The names printed
 on the cover stay one size while the artwork grows behind them.
+
+### Player
+
+The wide card at the top of this page, with controls. The part already played is a wave:
+it runs while the music does and lies flat when you pause.
+
+<CodeBlock language="tsx" code={`import { MusicPlayer } from "@/components/block/music-widget"
+
+<MusicPlayer
+  title="Supercut"
+  artist="Lorde"
+  cover="/covers/painted-face.webp"
+  duration={277}
+  defaultElapsed={118}
+  defaultLiked
+  source={<Logo />}
+  onPrevious={previous}
+  onNext={next}
+  onExpand={expand}
+/>`} />
+
+Drag the line to seek. A new `title` or `cover` starts the clock again, wipes in
+the names and fades from one cover to the next. When a track ends the player
+calls `onNext`, or goes round again if repeat is on.
+
+The cover fills the left of the card and fades into it. Below 540px of room it
+moves to the top, so the controls stay large enough to press.
+
+`playing`, `liked`, `shuffle`, `repeat` and `elapsed` can each be yours to keep
+or left to the player. Pass the value to control it, or the `default` one to set
+where it starts.
 
 ### Following a player
 

@@ -22,7 +22,7 @@ const NODES: [IconName, number, number][] = [
 const ITEMS: { name: string; label: string; icon: IconName }[] = [
   { name: "effort-slider", label: "A slider that ends in a field of stars", icon: "stack" },
   { name: "socials", label: "A rail of marks that spreads on hover", icon: "link" },
-  { name: "weather-widget", label: "A halftone cloud and the hours ahead", icon: "cloud" },
+  { name: "weather-widget", label: "The sky in halftone and the hours ahead", icon: "cloud" },
 ];
 
 /** Pick a component, copy its command. */

@@ -1,6 +1,6 @@
 ---
 title: Weather Widget
-description: A square weather readout with a halftone cloud, rolling digits and a scrolling hourly strip.
+description: A square weather readout with halftone drawings for five conditions, rolling digits and a scrolling hourly strip.
 ---
 
 <Preview name="weather-widget" />
@@ -28,17 +28,22 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 ## Usage
 
-The current temperature, a one-line outlook, a cloud printed as a halftone, and
-the hours ahead. Move the pointer over the cloud to thin it out; scroll the
-hours sideways.
+The current temperature, the location, a one-line outlook, a halftone drawing of the
+condition, and the hours ahead. Scroll the hours sideways.
 
 <Example name="weather-widget" />
 
 GSAP runs one timeline: the digits roll into place, the outlook wipes in, the
-cloud prints from left to right, and the rules draw down between the hours.
-After that a slow light drifts across the cloud by changing the size of its
-dots. The entrance waits until the widget is on screen, and the drift stops
-when it leaves.
+drawing prints from left to right, and the rules draw down between the hours.
+The entrance waits until the widget is on screen.
+
+### Conditions
+
+Set `condition` to `Sunny`, `Cloudy`, `Rainy`, `Partly Cloudy` or
+`Thunderstorm` to change the drawing. Each one is an SVG with its own animation.
+`WEATHER_CONDITIONS` lists them all, for building a picker.
+
+<CodeBlock language="tsx" code={`<WeatherWidget condition="Rainy" temperature={12} summary={summary} forecast={forecast} />`} />
 
 ### Sizing
 
@@ -54,8 +59,7 @@ does not play again.
 
 ### Still frame
 
-Set `animated={false}` for a widget with no entrance, drift or pointer
-response.
+Set `animated={false}` for a widget with no entrance and no movement.
 
 <Notes name="weather-widget" />
 

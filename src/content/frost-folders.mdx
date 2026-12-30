@@ -1,0 +1,72 @@
+---
+title: Frost Folders
+description: Frosted glass folders and a tray of files to drag into them, which shows how it works by itself.
+---
+
+<Preview name="frost-folders" />
+
+## Installation
+
+<Install name="frost-folders" />
+
+### Fonts
+
+Names are set in Manrope and the small print on a page in Geist Mono. The
+component does not load them. It reads `--font-manrope` and `--font-geist-mono`,
+then looks for each family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Geist_Mono, Manrope } from "next/font/google"
+
+const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+
+<html className={\`\${sans.variable} \${mono.variable}\`}>`} />
+
+## Usage
+
+Drag a file from the tray to a folder. It grows as it leaves the tray and trails
+the pointer; the folder under it tips open. Let go and it drops in behind the
+glass, and everything already there moves down to make room.
+
+<Example name="frost-folders" />
+
+Let go anywhere else and the file goes back to the tray.
+
+### The demonstration
+
+With `autoplay` the section works itself, with a pointer of its own, whenever it
+is on screen and nobody is using it.
+
+### Saving
+
+The section shows where a file went but keeps no record of it. Do that in
+`onFile`, which is also the place to change the count under a name.
+
+<CodeBlock language="tsx" code={`<FrostFolders
+  folders={folders}
+  inbox={inbox}
+  onFile={(file, folder) => move(file.id, folder.id)}
+/>`} />
+
+### Files
+
+A file is a picture or a page. Pictures are 4 by 3 and look best 800px wide or
+more. A page is drawn from its `name`, `detail` and `label`.
+
+### Narrow spaces
+
+Below 640px the folders stand one under another with the tray beneath them.
+
+<Notes name="frost-folders" />
+
+## Anatomy
+
+<Anatomy name="frost-folders" />
+
+## API
+
+<Api name="frost-folders" />
+
+## Keyboard
+
+<Keyboard name="frost-folders" />

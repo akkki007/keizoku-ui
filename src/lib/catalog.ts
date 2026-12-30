@@ -462,6 +462,249 @@ export const CATALOG: CatalogEntry[] = [
     ],
   },
   {
+    name: "pocket-folders",
+    title: "Pocket Folders",
+    section: "cards",
+    description:
+      "Twenty-four folders, each made of what is in it, and each with something to do when you point at it.",
+    kind: "block",
+    example:
+      'import { ArchiveFolder, MusicFolder, PhotosFolder } from "@/components/block/pocket-folders"\n\nexport function Demo() {\n  return (\n    <div className="grid grid-cols-3 gap-6">\n      <ArchiveFolder />\n      <PhotosFolder detail="312 photos" />\n      <MusicFolder href="/music" />\n    </div>\n  )\n}',
+    anatomy: [
+      {
+        part: "Back",
+        role: "The folder and its tab.",
+      },
+      {
+        part: "Contents",
+        role: "What sticks out of the top: prints, crayons, a boarding pass.",
+      },
+      {
+        part: "Pane",
+        role: "The front, drawn as the thing it holds.",
+      },
+      {
+        part: "Label",
+        role: "The name, and a line under it.",
+      },
+    ],
+    api: [
+      {
+        name: "ArchiveFolder",
+        description:
+          "One folder. The others take the same props: `PhotosFolder`, `MailFolder`, `GamesFolder`, `DesignFolder`, `FigmaFolder`, `VoiceMemosFolder`, `FontsFolder`, `ScreenshotsFolder`, `RecipesFolder`, `TravelFolder`, `MoneyFolder`, `MusicFolder`, `DocumentsFolder`, `VideosFolder`, `KidsFolder`, `TennisFolder`, `SportsFolder`, `PrivateFolder`, `ShoppingFolder`, `ReceiptsFolder`, `CodeFolder`, `DownloadsFolder`, `NotesFolder`.",
+        props: [
+          {
+            prop: "name",
+            type: "string",
+            defaultValue: "its own",
+            description: "Another name for the folder.",
+          },
+          {
+            prop: "detail",
+            type: "string",
+            defaultValue: "its own",
+            description: "The line under the name.",
+          },
+          {
+            prop: "href",
+            type: "string",
+            description: "Makes it a link. Otherwise it is a button.",
+          },
+          {
+            prop: "onClick",
+            type: "(event: React.MouseEvent<HTMLElement>) => void",
+            description: "Called when it is pressed.",
+          },
+          {
+            prop: "autoPlay",
+            type: "number",
+            description: "Plays once by itself when first seen, after this many seconds.",
+          },
+          {
+            prop: "animated",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Set false for a still picture.",
+          },
+          {
+            prop: "className",
+            type: "string",
+            description: "Merged onto the button or link. Use it to change the maximum width.",
+          },
+          {
+            prop: "style",
+            type: "React.CSSProperties",
+            description: "Merged onto the button or link.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        does: "Reaches the folder, which plays.",
+      },
+      {
+        keys: "Space or Enter",
+        does: "Presses it. Enter follows the link if it has one.",
+      },
+    ],
+    notes: [
+      "**It always finishes.** Leave halfway and it plays to the end, where it is back as it began. Stay and it plays again after a pause.",
+      "**It is read as its label.** A screen reader hears the name and the line under it, not the print on the drawing.",
+      "**It looks the same in both themes.** The colours do not read your tokens.",
+      "**The Figma logo belongs to Figma.** Check their brand rules before you publish that folder.",
+      "**Under `prefers-reduced-motion`** nothing plays. Every folder is the finished drawing.",
+    ],
+  },
+  {
+    name: "folder-card",
+    title: "Folder Card",
+    section: "cards",
+    description: "A frosted glass folder that leans open under the pointer and lifts what is inside.",
+    kind: "block",
+    example:
+      'import { FolderAdd, FolderCard } from "@/components/block/folder-card"\n\nexport function Demo() {\n  return (\n    <FolderCard\n      title="My Files"\n      image="/blocks/folder-streaks.webp"\n      action={<FolderAdd label="Add a file" />}\n    />\n  )\n}',
+    anatomy: [
+      {
+        part: "Back",
+        role: "The picture, cut to the shape of a folder.",
+      },
+      {
+        part: "Sheet",
+        role: "A sheet of paper, in an archive.",
+      },
+      {
+        part: "Pane",
+        role: "The frosted front. It leans out from its bottom edge.",
+      },
+      {
+        part: "Label",
+        role: "The title, and a second line if there is one.",
+      },
+      {
+        part: "Action",
+        role: "A button in the corner, apart from the folder.",
+      },
+    ],
+    api: [
+      {
+        name: "FolderCard",
+        description: "The folder.",
+        extends: "article",
+        props: [
+          {
+            prop: "title",
+            type: "string",
+            required: true,
+            description: "The name on the folder.",
+          },
+          {
+            prop: "image",
+            type: "string",
+            required: true,
+            description: "URL of the picture inside. It is cropped to fill.",
+          },
+          {
+            prop: "variant",
+            type: '"light" | "dark" | "archive"',
+            defaultValue: '"light"',
+            description: "Closed, ajar on dark glass, or with a sheet of paper in it.",
+          },
+          {
+            prop: "meta",
+            type: "string",
+            description: "A second line, set in mono.",
+          },
+          {
+            prop: "action",
+            type: "React.ReactNode",
+            description: "The button in the corner: `FolderAdd`, `FolderMore`, or your own.",
+          },
+          {
+            prop: "href",
+            type: "string",
+            description: "Makes the whole folder a link.",
+          },
+          {
+            prop: "open",
+            type: "boolean",
+            description: "Holds it open. Leave it out and a press does that. Pointing at it opens it either way.",
+          },
+          {
+            prop: "onOpenChange",
+            type: "(open: boolean) => void",
+            description: "Called when the folder is pressed.",
+          },
+          {
+            prop: "animated",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Set false for no entrance, and to open at once.",
+          },
+          {
+            prop: "className",
+            type: "string",
+            description: "Merged onto the outer article. Use it to change the maximum width.",
+          },
+        ],
+      },
+      {
+        name: "FolderAdd",
+        description: "The black key with a plus.",
+        extends: "button",
+        props: [
+          {
+            prop: "label",
+            type: "string",
+            required: true,
+            description: "Its accessible name.",
+          },
+          {
+            prop: "onClick",
+            type: "(event: React.MouseEvent) => void",
+            description: "Called when it is pressed. The folder is not.",
+          },
+        ],
+      },
+      {
+        name: "FolderMore",
+        description: "The clear key with three squares.",
+        extends: "button",
+        props: [
+          {
+            prop: "label",
+            type: "string",
+            required: true,
+            description: "Its accessible name.",
+          },
+          {
+            prop: "onClick",
+            type: "(event: React.MouseEvent) => void",
+            description: "Called when it is pressed. The folder is not.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        does: "Reaches the folder, which opens, and then its button.",
+      },
+      {
+        keys: "Space or Enter",
+        does: "Holds the folder open, or lets it close. Follows the link if it has one.",
+      },
+    ],
+    notes: [
+      "**It opens for everyone.** Pointing at it, reaching it from the keyboard and tapping it all do the same.",
+      "**The button is separate.** Pressing it never opens the folder or follows its link.",
+      "**It looks the same in both themes.** The glass does not read your tokens. Give it a light ground, which its shadows need.",
+      "**Under `prefers-reduced-motion`** the folder opens and closes at once.",
+    ],
+  },
+  {
     name: "place-card",
     title: "Place Card",
     section: "cards",
@@ -574,6 +817,283 @@ export const CATALOG: CatalogEntry[] = [
       "**The corners are continuous where the browser can draw them**, and round elsewhere.",
       "**It is white in both themes.** It has its own finish and does not read your tokens.",
       "**Under `prefers-reduced-motion`** the picture holds still.",
+    ],
+  },
+  {
+    name: "commit-activity",
+    title: "Commit Activity",
+    section: "sections",
+    description:
+      "Commits by day as a flat graph, as blocks you can turn, and as a snake game that plays itself.",
+    kind: "block",
+    example:
+      'import { CommitActivity } from "@/components/block/commit-activity"\n\nconst days = [\n  { date: "2026-05-24", count: 0 },\n  { date: "2026-05-25", count: 2 },\n  { date: "2026-05-26", count: 11 },\n  // and so on, one for every day\n]\n\nexport function Demo() {\n  return <CommitActivity days={days} />\n}',
+    anatomy: [
+      { part: "Heading", role: "The total, the day you point at, or what the snake has eaten." },
+      { part: "View", role: "Flat, 3D or Snake." },
+      { part: "Board", role: "The days, a column to a week, in GitHub's greens." },
+      { part: "Figures", role: "Active days, the busiest day and the longest streak." },
+    ],
+    api: [
+      {
+        name: "CommitActivity",
+        description: "The whole section.",
+        extends: "section",
+        props: [
+          {
+            prop: "days",
+            type: "CommitDay[]",
+            required: true,
+            description: "Every day in order, with none left out. Keep the array outside the component, or memoise it.",
+          },
+          { prop: "title", type: "string", defaultValue: '"Activity"', description: "The heading." },
+          {
+            prop: "defaultView",
+            type: '"flat" | "3d" | "snake"',
+            defaultValue: '"flat"',
+            description: "How it starts.",
+          },
+          {
+            prop: "onViewChange",
+            type: "(view: CommitView) => void",
+            description: "Called when somebody picks another view.",
+          },
+          {
+            prop: "animated",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Set false for no motion at all.",
+          },
+          { prop: "className", type: "string", description: "Merged onto the section." },
+        ],
+      },
+      {
+        name: "CommitDay",
+        description: "One day.",
+        props: [
+          { prop: "date", type: "string", required: true, description: "As `2026-05-24`." },
+          { prop: "count", type: "number", required: true, description: "How many commits." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", does: "Reaches the three views, then the board." },
+      {
+        keys: "Arrow keys",
+        does: "On the board: go from day to day when flat, and turn the blocks in 3D.",
+      },
+    ],
+    notes: [
+      "**The shades are relative.** Each green is a quarter of your busiest day, so a quiet month still shows its shape.",
+      "**The snake is after [Platane/snk](https://github.com/Platane/snk).** The behaviour is the same and the code is our own.",
+      "**It stops when nobody is looking.** Off screen, the snake waits where it is.",
+      "**It looks the same in both themes.** The colours do not read your tokens.",
+      "**Under `prefers-reduced-motion`** the views change at once, and the snake is a still from the middle of a game.",
+    ],
+  },
+  {
+    name: "frost-folders",
+    title: "Frost Folders",
+    section: "sections",
+    description: "Frosted glass folders and a tray of files to drag into them, which shows how it works by itself.",
+    kind: "block",
+    example:
+      'import { FrostFolders } from "@/components/block/frost-folders"\n\nexport function Demo() {\n  return (\n    <FrostFolders\n      autoplay\n      folders={[\n        {\n          id: "photos",\n          name: "Photos",\n          detail: "248 items",\n          files: [\n            { id: "a", name: "Current", kind: "image", src: "/blocks/folder-current.webp" },\n            { id: "b", name: "Ribbon", kind: "image", src: "/blocks/folder-ribbon.webp" },\n          ],\n        },\n        {\n          id: "documents",\n          name: "Documents",\n          detail: "36 files",\n          files: [\n            { id: "c", name: "Contract", kind: "page", detail: "Signed · 12 pages" },\n            { id: "d", name: "Invoice 0418", kind: "page", detail: "Paid · 2 pages", label: "PDF" },\n          ],\n        },\n      ]}\n      inbox={[\n        { id: "e", name: "Profile", kind: "image", src: "/blocks/folder-profile.webp", folder: "photos" },\n        { id: "f", name: "Q4 Brief", kind: "page", detail: "Draft · 8 pages", label: "PDF", folder: "documents" },\n      ]}\n    />\n  )\n}',
+    anatomy: [
+      {
+        part: "Folder",
+        role: "A back, the files in it, and a frosted front that tips forward.",
+      },
+      {
+        part: "File",
+        role: "A picture or a page. The same drawing in the tray, in the hand and in a folder.",
+      },
+      {
+        part: "Tray",
+        role: "The files waiting, and how many. They close up as one leaves.",
+      },
+      {
+        part: "Badge",
+        role: "How many files have just arrived.",
+      },
+      {
+        part: "Pointer",
+        role: "The one that works the demonstration, when `autoplay` is on.",
+      },
+    ],
+    api: [
+      {
+        name: "FrostFolders",
+        description: "The whole section.",
+        extends: "section",
+        props: [
+          {
+            prop: "folders",
+            type: "FrostFolder[]",
+            required: true,
+            description: "The folders. Three fill a row.",
+          },
+          {
+            prop: "inbox",
+            type: "InboxFile[]",
+            required: true,
+            description: "The files waiting. The tray holds three.",
+          },
+          {
+            prop: "inboxLabel",
+            type: "string",
+            defaultValue: '"Inbox"',
+            description: "The name of the tray.",
+          },
+          {
+            prop: "inboxIcon",
+            type: "React.ReactNode",
+            description: "Goes on the tray's dark tile.",
+          },
+          {
+            prop: "onFile",
+            type: "(file: InboxFile, folder: FrostFolder) => void",
+            description: "Called when somebody files something. The demonstration does not call it.",
+          },
+          {
+            prop: "autoplay",
+            type: "boolean",
+            defaultValue: "false",
+            description: "Shows how it works while nobody is using it.",
+          },
+          {
+            prop: "refill",
+            type: "boolean",
+            defaultValue: "autoplay",
+            description: "Fills the tray again once it is empty. On when `autoplay` is.",
+          },
+          {
+            prop: "animated",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Set false for no motion at all.",
+          },
+          {
+            prop: "className",
+            type: "string",
+            description: "Merged onto the section.",
+          },
+        ],
+      },
+      {
+        name: "FrostFolder",
+        description: "One folder.",
+        props: [
+          {
+            prop: "id",
+            type: "string",
+            required: true,
+            description: "Unique among the folders.",
+          },
+          {
+            prop: "name",
+            type: "string",
+            required: true,
+            description: "The name on its front.",
+          },
+          {
+            prop: "detail",
+            type: "string",
+            description: "The line under it. It is yours to keep: change it in `onFile`.",
+          },
+          {
+            prop: "files",
+            type: "FolderFile[]",
+            description: "What is in it already. The last two show, the last in front.",
+          },
+          {
+            prop: "icon",
+            type: "React.ReactNode",
+            description: "Goes on the tile in the corner.",
+          },
+          {
+            prop: "tone",
+            type: '"light" | "dark"',
+            defaultValue: '"light"',
+            description: "White glass, or dark.",
+          },
+          {
+            prop: "cover",
+            type: "string",
+            description: "URL of a picture for the back of the folder.",
+          },
+        ],
+      },
+      {
+        name: "InboxFile",
+        description: "One file. Those in a folder are the same, without `folder`.",
+        props: [
+          {
+            prop: "id",
+            type: "string",
+            required: true,
+            description: "Unique among all the files.",
+          },
+          {
+            prop: "name",
+            type: "string",
+            required: true,
+            description: "Read out, and printed on a page.",
+          },
+          {
+            prop: "kind",
+            type: '"image" | "page"',
+            required: true,
+            description: "A picture, or a sheet of paper.",
+          },
+          {
+            prop: "src",
+            type: "string",
+            description: "URL of the picture, 4 by 3. For images.",
+          },
+          {
+            prop: "detail",
+            type: "string",
+            description: "The small line on a page.",
+          },
+          {
+            prop: "label",
+            type: "string",
+            description: "The orange label on a page.",
+          },
+          {
+            prop: "folder",
+            type: "string",
+            required: true,
+            description: "The id of the folder it goes to when it is pressed instead of dragged.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        does: "Reaches each file in the tray.",
+      },
+      {
+        keys: "Space or Enter",
+        does: "Puts the file in its folder, or in the one you have chosen.",
+      },
+      {
+        keys: "← or →",
+        does: "Chooses another folder, which opens.",
+      },
+      {
+        keys: "Escape",
+        does: "Lets go of the choice.",
+      },
+    ],
+    notes: [
+      "**Dragging is not required.** A tap, a click or Enter files a document too, and what happened is announced.",
+      "**The demonstration gives way.** A pointer or the keyboard stops it at once. It starts over four seconds after they have gone.",
+      "**It remembers nothing.** Use `onFile` to save where a file went.",
+      "**It looks the same in both themes.** The section does not read your tokens.",
+      "**Under `prefers-reduced-motion`** there is no demonstration, and files move at once.",
     ],
   },
   {
@@ -1375,7 +1895,7 @@ export const CATALOG: CatalogEntry[] = [
     title: "Music Widget",
     section: "widgets",
     description:
-      "A now-playing card with a spinning disc that stops upright under the pointer and opens into the full cover.",
+      "A now-playing card with a spinning disc that opens into the full cover, and a wide player with a running wave.",
     kind: "block",
     example:
       'import { MusicWidget } from "@/components/block/music-widget"\n\nexport function Demo() {\n  return (\n    <MusicWidget\n      title="Highest in the room"\n      artist="Travis scott"\n      cover="/covers/night-ridge.webp"\n      duration={146}\n      defaultElapsed={75}\n    />\n  )\n}',
@@ -1476,6 +1996,140 @@ export const CATALOG: CatalogEntry[] = [
           },
         ],
       },
+      {
+        name: "MusicPlayer",
+        description: "The wide card, with controls.",
+        extends: "section",
+        props: [
+          {
+            prop: "title",
+            type: "string",
+            required: true,
+            description: "The track. A new one starts from the beginning.",
+          },
+          {
+            prop: "artist",
+            type: "string",
+            required: true,
+            description: "Who it is by.",
+          },
+          {
+            prop: "cover",
+            type: "string",
+            required: true,
+            description: "URL of the artwork. It is cropped to fill.",
+          },
+          {
+            prop: "duration",
+            type: "number",
+            required: true,
+            description: "Length of the track, in seconds.",
+          },
+          {
+            prop: "elapsed",
+            type: "number",
+            description: "Seconds played. Leave it out and the player keeps its own time.",
+          },
+          {
+            prop: "defaultElapsed",
+            type: "number",
+            defaultValue: "0",
+            description: "Where the player's own clock starts.",
+          },
+          {
+            prop: "onSeek",
+            type: "(seconds: number) => void",
+            description: "Called as the line is dragged, and when a button starts the track over.",
+          },
+          {
+            prop: "playing",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Runs the wave, the cover and the clock. `defaultPlaying` sets where it starts.",
+          },
+          {
+            prop: "onPlayingChange",
+            type: "(value: boolean) => void",
+            description: "Called when play or pause is pressed.",
+          },
+          {
+            prop: "liked",
+            type: "boolean",
+            defaultValue: "false",
+            description: "Fills the heart. `defaultLiked` sets where it starts.",
+          },
+          {
+            prop: "onLikedChange",
+            type: "(value: boolean) => void",
+            description: "Called when the heart is pressed.",
+          },
+          {
+            prop: "shuffle",
+            type: "boolean",
+            defaultValue: "false",
+            description: "Whether shuffle is on. `defaultShuffle` sets where it starts.",
+          },
+          {
+            prop: "onShuffleChange",
+            type: "(value: boolean) => void",
+            description: "Called when shuffle is pressed.",
+          },
+          {
+            prop: "repeat",
+            type: "boolean",
+            defaultValue: "false",
+            description: "Whether repeat is on. `defaultRepeat` sets where it starts.",
+          },
+          {
+            prop: "onRepeatChange",
+            type: "(value: boolean) => void",
+            description: "Called when repeat is pressed.",
+          },
+          {
+            prop: "onPrevious",
+            type: "() => void",
+            description: "Called in the first three seconds of a track. After that, previous starts it over.",
+          },
+          {
+            prop: "onNext",
+            type: "() => void",
+            description: "Called by next, and when a track ends. Without it the track starts over.",
+          },
+          {
+            prop: "onExpand",
+            type: "() => void",
+            description: "Shows the corners at the top right, and is called when they are pressed.",
+          },
+          {
+            prop: "source",
+            type: "React.ReactNode",
+            description: "A logo for where the music comes from.",
+          },
+          {
+            prop: "heading",
+            type: "string",
+            defaultValue: '"Now Playing"',
+            description: "The line at the top, and the name of the section.",
+          },
+          {
+            prop: "accent",
+            type: "string",
+            defaultValue: '"#ffe24c"',
+            description: "Colour of the wave, and of controls that are on.",
+          },
+          {
+            prop: "animated",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Set false for the still frame.",
+          },
+          {
+            prop: "className",
+            type: "string",
+            description: "Merged onto the outer section. Use it to change the maximum width.",
+          },
+        ],
+      },
     ],
     keyboard: [
       {
@@ -1486,12 +2140,16 @@ export const CATALOG: CatalogEntry[] = [
         keys: "Space or Enter",
         does: "Opens the cover, or puts it back.",
       },
+      {
+        keys: "← or →",
+        does: "On the player's line, moves a second at a time.",
+      },
     ],
     notes: [
       "**The disc is one button.** Focus it from the keyboard and it stops, as it does under a pointer. Enter opens the cover.",
       "**It does not play anything.** It shows what a player tells it.",
       "**It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.",
-      "**Under `prefers-reduced-motion`** the disc does not turn, and the cover opens at once.",
+      "**Under `prefers-reduced-motion`** the disc does not turn, the cover opens at once, and the player's wave holds still.",
     ],
   },
   {
@@ -1499,22 +2157,26 @@ export const CATALOG: CatalogEntry[] = [
     title: "Weather Widget",
     section: "widgets",
     description:
-      "A square weather readout with a halftone cloud, rolling digits and a scrolling hourly strip.",
+      "A square weather readout with halftone drawings for five conditions, rolling digits and a scrolling hourly strip.",
     kind: "block",
     example:
-      'import { WeatherWidget } from "@/components/block/weather-widget"\n\nexport function Demo() {\n  return (\n    <WeatherWidget\n      temperature={15}\n      summary={<>No rain is expected in the next <strong>2 hours</strong></>}\n      forecast={[\n        { time: "13:00", temperature: 14 },\n        { time: "14:00", temperature: 14 },\n        { time: "15:00", temperature: 13 },\n        { time: "16:00", temperature: 12 },\n        { time: "17:00", temperature: 12 },\n      ]}\n    />\n  )\n}',
+      'import { WeatherWidget } from "@/components/block/weather-widget"\n\nexport function Demo() {\n  return (\n    <WeatherWidget\n      temperature={15}\n      location="Chiplun"\n      summary={<>No rain is expected in the next <strong>2 hours</strong></>}\n      forecast={[\n        { time: "13:00", temperature: 14 },\n        { time: "14:00", temperature: 14 },\n        { time: "15:00", temperature: 13 },\n        { time: "16:00", temperature: 12 },\n        { time: "17:00", temperature: 12 },\n      ]}\n    />\n  )\n}',
     anatomy: [
       {
         part: "Temperature",
         role: "The reading. New digits roll in.",
       },
       {
+        part: "Location",
+        role: "The place, beside a pin. Optional.",
+      },
+      {
         part: "Outlook",
         role: "One sentence, with the part that matters in bold.",
       },
       {
-        part: "Cloud",
-        role: "A halftone on a canvas. Thins out under the pointer.",
+        part: "Drawing",
+        role: "An animated halftone of the condition.",
       },
       {
         part: "Hours",
@@ -1534,6 +2196,11 @@ export const CATALOG: CatalogEntry[] = [
             description: "The current reading. A new value rolls in.",
           },
           {
+            prop: "location",
+            type: "string",
+            description: "The place, under the reading. A long name is cut short.",
+          },
+          {
             prop: "summary",
             type: "React.ReactNode",
             required: true,
@@ -1547,9 +2214,9 @@ export const CATALOG: CatalogEntry[] = [
           },
           {
             prop: "condition",
-            type: "string",
+            type: '"Sunny" | "Cloudy" | "Rainy" | "Partly Cloudy" | "Thunderstorm"',
             defaultValue: '"Cloudy"',
-            description: "Accessible name for the cloud.",
+            description: "Picks the drawing, and is its accessible name.",
           },
           {
             prop: "animated",
@@ -1595,7 +2262,7 @@ export const CATALOG: CatalogEntry[] = [
     ],
     notes: [
       "**It is black in both themes.** Unlike the other components, the widget does not read your tokens. It has its own finish, like the hardware it imitates.",
-      "**The cloud is the only artwork.** `condition` changes what a screen reader hears, not what is drawn.",
+      "**`condition` only changes the drawing.** Pass the `temperature`, `summary` and `forecast` that go with it.",
       "**The hours are reachable from the keyboard.** Tab to the strip and use the arrow keys.",
       "**Under `prefers-reduced-motion`** the widget shows its still frame.",
     ],

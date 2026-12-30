@@ -1,0 +1,94 @@
+---
+title: Pocket Folders
+description: Twenty-four folders, each made of what is in it, and each with something to do when you point at it.
+---
+
+<Preview name="pocket-folders" />
+
+## Installation
+
+<Install name="pocket-folders" />
+
+### Fonts
+
+Names are set in Inter, handwriting in Caveat and marker pen in Permanent
+Marker. The component does not load them. It reads `--font-inter`,
+`--font-caveat` and `--font-permanent-marker`, then looks for each family by
+name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { Caveat, Inter, Permanent_Marker } from "next/font/google"
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const hand = Caveat({ subsets: ["latin"], weight: "700", variable: "--font-caveat" })
+const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-permanent-marker" })
+
+<html className={\`\${inter.variable} \${hand.variable} \${marker.variable}\`}>`} />
+
+## Usage
+
+Each folder is a component of its own. Import the ones you want.
+
+<Example name="pocket-folders" />
+
+### What each one does
+
+| Folder | When you point at it |
+| --- | --- |
+| `ArchiveFolder` | The zip runs open, then shut |
+| `PhotosFolder` | The iris closes, the flash goes, a print comes up |
+| `MailFolder` | The seal lifts and a letter looks out |
+| `GamesFolder` | The buttons press in a combination |
+| `DesignFolder` | A shape is drawn and an angle measured |
+| `FigmaFolder` | A cursor drags the missing piece into place |
+| `VoiceMemosFolder` | The waveform moves and the red light blinks |
+| `FontsFolder` | Two letters are drawn, point by point |
+| `ScreenshotsFolder` | Scissors cut along the line, and the shot lifts out |
+| `RecipesFolder` | The whisk stirs while the cards are gone through |
+| `TravelFolder` | A plane crosses the boarding pass and the globe turns |
+| `MoneyFolder` | The notes are counted |
+| `MusicFolder` | The dial finds a station, the disc turns, the speaker works |
+| `DocumentsFolder` | The string is wound and the stamp comes down |
+| `VideosFolder` | The clapper snaps |
+| `KidsFolder` | The crayons jump and the doodles are drawn again |
+| `TennisFolder` | The seam rolls round and the folder bounces |
+| `SportsFolder` | It is dribbled |
+| `PrivateFolder` | The padlock opens, and snaps shut again |
+| `ShoppingFolder` | The handle swings up and the shopping settles |
+| `ReceiptsFolder` | A receipt prints, a line at a time |
+| `CodeFolder` | The commits ripple in, a week at a time |
+| `DownloadsFolder` | The arrow lands, the tape goes on, the label is scanned |
+| `NotesFolder` | A pencil writes the note |
+
+### Your own names
+
+`name` and `detail` change the two lines at the bottom. What is printed on the
+folder itself is part of the drawing, and is changed in the source.
+
+<CodeBlock language="tsx" code={`<PhotosFolder name="Lisbon" detail="312 photos" href="/albums/lisbon" />`} />
+
+### Showing it off
+
+Give it `autoPlay` and it plays once when it is first seen, after that many
+seconds. Step the number along a row so they do not all go together.
+
+<CodeBlock language="tsx" code={`<ArchiveFolder autoPlay={0.2} />
+<MailFolder autoPlay={0.5} />`} />
+
+### Sizing
+
+It fills its container up to 268px. Pass a `max-w-*` class to change the limit.
+It is all one drawing, so it stays sharp.
+
+<Notes name="pocket-folders" />
+
+## Anatomy
+
+<Anatomy name="pocket-folders" />
+
+## API
+
+<Api name="pocket-folders" />
+
+## Keyboard
+
+<Keyboard name="pocket-folders" />

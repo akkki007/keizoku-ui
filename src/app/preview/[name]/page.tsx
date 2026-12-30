@@ -31,7 +31,7 @@ export const generateStaticParams = () => Object.keys(DEMOS).map((name) => ({ na
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
   // A second demo is named after its component, with a suffix.
-  const entry = getEntry(name.replace(/-glass$/, ""));
+  const entry = getEntry(name.replace(/-(glass|player)$/, ""));
   return { title: entry.title, robots: { index: false } };
 }
 

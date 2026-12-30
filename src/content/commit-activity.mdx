@@ -1,0 +1,81 @@
+---
+title: Commit Activity
+description: Commits by day as a flat graph, as blocks you can turn, and as a snake game that plays itself.
+---
+
+<Preview name="commit-activity" />
+
+## Installation
+
+<Install name="commit-activity" />
+
+### Fonts
+
+Labels are set in IBM Plex Sans and figures in Inter. The component does not
+load them. It reads `--font-ibm-plex-sans` and `--font-inter`, then looks for
+each family by name, then falls back to the system.
+
+<CodeBlock language="tsx" title="app/layout.tsx" code={`import { IBM_Plex_Sans, Inter } from "next/font/google"
+
+const labels = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-ibm-plex-sans" })
+const figures = Inter({ subsets: ["latin"], variable: "--font-inter" })
+
+<html className={\`\${labels.variable} \${figures.variable}\`}>`} />
+
+## Usage
+
+Give it a count for every day, in order. The total, the streak, the months and
+the shades are worked out from them.
+
+<Example name="commit-activity" />
+
+### Flat
+
+Point at a square and the heading becomes that day.
+
+### 3D
+
+The graph tips over and the blocks come up, a week at a time. The more commits,
+the taller the block. Drag to turn it. Let go and it swings back.
+
+### Snake
+
+Four squares go round the graph and eat it, a square every tenth of a second.
+They take the lightest green first. Darker squares are walls until their turn,
+and the snake goes into a gap only if it can get out again. What it eats fills
+the line below, and the heading adds it up. When everything has gone it returns
+to where it began, the graph fills, and it goes round again.
+
+The idea, the movement and the timing are those of
+[Platane/snk](https://github.com/Platane/snk). The code is not: this is written
+for this component.
+
+### Starting somewhere else
+
+<CodeBlock language="tsx" code={`<CommitActivity days={days} defaultView="snake" onViewChange={remember} />`} />
+
+### Your own data
+
+The component does not fetch anything. GitHub's GraphQL API has the counts under
+`contributionsCollection.contributionCalendar`. Read them on the server, where
+your token stays.
+
+<CodeBlock language="tsx" code={`const days = calendar.weeks
+  .flatMap((week) => week.contributionDays)
+  .map((day) => ({ date: day.date, count: day.contributionCount }))`} />
+
+It fits any number of weeks to its width. Twenty-six suit it best.
+
+<Notes name="commit-activity" />
+
+## Anatomy
+
+<Anatomy name="commit-activity" />
+
+## API
+
+<Api name="commit-activity" />
+
+## Keyboard
+
+<Keyboard name="commit-activity" />

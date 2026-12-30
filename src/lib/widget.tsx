@@ -94,7 +94,7 @@ export function canMove(animated: boolean): boolean {
 
 /** Collapses the motion scale for a still widget: states still change, they
  *  just do not travel. */
-const STILL = {
+export const STILL = {
   "--k-dur-1": "0.01ms",
   "--k-dur-2": "0.01ms",
   "--k-dur-3": "0.01ms",

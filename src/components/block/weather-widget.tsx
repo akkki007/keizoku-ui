@@ -4,11 +4,14 @@ import * as React from "react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { cn } from "@/lib/utils";
+import { weatherArt, type WeatherCondition } from "./weather-art";
+
+export { WEATHER_CONDITIONS, type WeatherCondition } from "./weather-art";
 
 gsap.registerPlugin(CustomEase);
 
-/* A square weather readout: current temperature, a one-line outlook, a cloud
- * printed as a halftone, and an hourly strip that scrolls under a fade.
+/* A square weather readout: current temperature, a one-line outlook, the
+ * condition drawn as a halftone, and an hourly strip that scrolls under a fade.
  *
  * Every measurement is written on a 425-unit square and multiplied by one
  * variable, `--u`, which is the widget's own width over 425. The widget is a
@@ -27,187 +30,18 @@ const SIZE = 425;
 const OUTLINE =
   "M328.36 0c34.78 0 52.17 0 65.33 7.06a59.4 59.4 0 0 1 24.26 24.26c7.06 13.15 7.06 30.55 7.06 65.33V328.36c0 34.78 0 52.17-7.06 65.33a59.4 59.4 0 0 1-24.26 24.26c-13.15 7.06-30.55 7.06-65.33 7.06H96.64c-34.78 0-52.17 0-65.33-7.06a59.4 59.4 0 0 1-24.26-24.26c-7.06-13.15-7.06-30.55-7.06-65.33V96.64c0-34.78 0-52.17 7.06-65.33a59.4 59.4 0 0 1 24.26-24.26c13.15-7.06 30.55-7.06 65.33-7.06Z";
 
-/* ── The cloud ─────────────────────────────────────────────────────────── */
+/* ── The drawing ───────────────────────────────────────────────────────── */
 
-/** Dot centres. The screen is very slightly uneven, as a printed one is, so
- *  the positions are listed rather than derived from a pitch. */
-const COLUMNS = [
-  54.6, 60.0, 65.7, 71.4, 77.1, 82.8, 88.2, 93.9, 99.5, 105.2, 110.9, 116.5, 122.2, 127.9,
-  133.6, 139.4, 145.0, 150.8, 156.5, 162.3, 167.9, 173.7, 179.3, 185.0, 190.7, 196.3, 202.0, 207.6,
-  213.2, 218.7, 224.3, 229.9, 235.5, 241.1, 246.6, 252.2, 257.7, 263.2, 268.8, 274.4, 279.9, 285.5,
-  291.1, 296.7, 302.3, 307.9, 313.4, 319.0, 324.6, 330.2, 335.8, 341.5, 347.1, 352.9, 358.4, 364.1,
-  370.1,
-];
-const ROWS = [
-  132.6, 138.0, 143.8, 149.6, 155.1, 160.8, 166.6, 172.2, 177.7, 183.1, 188.8, 194.3, 200.1, 205.7,
-  211.2, 216.9, 222.6, 228.4, 234.1, 239.7, 245.3, 251.0, 256.6, 262.3, 267.9, 273.4,
-];
-
-/** Dot radius per cell, one character each: an index into TONE_SCALE, times
- *  TONE_STEP. The tone runs from nothing at the left to solid at the right. */
-const TONE_SCALE = ".0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
-const TONE_STEP = 0.065;
-const TONE = [
-  "...........................WYXY..........................",
-  ".......................8TUXWbdZXZ........................",
-  "..................2A.C.WZYaYYTbcaZ.......................",
-  "..................EBBCVVacdcbabbaaZQ.....................",
-  ".................9DCCVYXbbeefeeaZWZZ.....................",
-  "................1ABCNUZZeeegjjidcYeZe....................",
-  "............116..FJFSTaYYbffhgfefcgccaebceca.............",
-  "............0BIDMLRISOTWddgedcbbcZdbZYZacbbdd............",
-  "............G9NENFJIRMORYZbdegfefcgffedeghffhk...........",
-  "..........0A8DAFMJQOWPWTaZcafedhdffefdhegggimi...........",
-  ".........089ICPGPKROPPWQWWZbcggeiigifjikjlmpmlx..........",
-  "..........6D8CBHFHIJMPVUZbdcfehghgihgjknorppmnuqxu-o.....",
-  "....2576979AL9MCPEQGKSOOWXdacfhikilknlorxwswtlvrvqwmyk...",
-  "..254545667C9BCFGGFJJPKMMUYXZcceifkgjhlkkljmltn-uzwwwog..",
-  "..55456698A9IBGEGLJLSMTPVSWYcbbdfeiggigjjijijimtuvzvvmmk.",
-  ".255466699BEBEQCPDQINNVNTPaSYTcYaYcbgdhehhffhelimkpnmkmhk",
-  ".333333355799D9EBGDIDJHOQUUVWVYXZYccffefcgdbebggkjnimjkmh",
-  ".445455586B9I9L9NDPFOFPIQKTORPVRVTVUbYbYWcYVaXcacXbdgehgg",
-  "3344344466697B8C9GCHBLJMJOGQEKMPLQPPPUYUUUYWWUUUUWXZcbedd",
-  "2344344456869ABAIAOAOEMEODQIFPPHSLWUZUTSPRWOQNSNQPUVbacad",
-  ".34434446586H9J9IGDICKFKFJHLQMTMJMVRTSVMLSPOTPVOURSZZZcZd",
-  ".344244356586A79ABABFDHDIELLCKGKQPIOPOIMPRLPQOORQQUVVXYY.",
-  ".244344457A6F7I8KAKAMHDFLDMENHOHIIQJPJQJJQJKRJSLSMTNTPUU.",
-  "..44343455886A8DAD9FCEIFCHDICGDHLHGJJNHKPMKKLKLNMNORPPQ..",
-  "...43433455585767797C889C9BBHFJDEFHFHFGFHHGGJHLJJLOLOK...",
-  ".....33345654554666687D7E7E8A8A8DACAECGCCEDGGGGGHIGL.....",
-];
-
-/** Cells on the left edge of the crown, where a large dot is cut by the
- *  silhouette while a small one behind it is not: [column, row, tone]. */
-const CUT_DOTS = [
-  [25, 0, 24],
-  [26, 0, 32],
-  [23, 1, 24],
-  [22, 2, 20],
-  [21, 3, 22],
-  [20, 4, 30],
-  [19, 7, 26],
-  [19, 8, 20],
-];
-
-/** Below this radius a dot fades instead of shrinking, so the faint left edge
- *  stays an even grid rather than breaking into sub-pixel specks. */
-const MIN_RADIUS = 0.75;
-
-/** Three lobes on a flat base. */
-const CROWN = { x: 211.2, y: 179.7, r: 47.9 };
-const LOBES = [CROWN, { x: 279.7, y: 195.5, r: 31.3 }, { x: 329.1, y: 235.3, r: 40.8 }];
-const BASE = 276.1;
-
-interface Dot {
-  x: number;
-  y: number;
-  radius: number;
-  /** Cut by the silhouette. The loose dots behind the crown are not. */
-  clipped: boolean;
-}
-
-function dot(column: number, row: number, tone: number, clipped?: boolean): Dot {
-  const x = COLUMNS[column];
-  const y = ROWS[row];
-  const loose =
-    x < CROWN.x && y < CROWN.y && Math.hypot(x - CROWN.x, y - CROWN.y) >= CROWN.r;
-  return { x, y, radius: tone * TONE_STEP, clipped: clipped ?? !loose };
-}
-
-const DOTS: Dot[] = [
-  ...TONE.flatMap((line, row) =>
-    [...line].flatMap((mark, column) =>
-      mark === "." ? [] : [dot(column, row, TONE_SCALE.indexOf(mark))],
-    ),
-  ),
-  ...CUT_DOTS.map(([column, row, tone]) => dot(column, row, tone, true)),
-];
-
-function silhouette(): Path2D {
-  const path = new Path2D();
-  for (const { x, y, r } of LOBES) {
-    path.moveTo(x + r, y);
-    path.arc(x, y, r, 0, Math.PI * 2);
-  }
-  path.rect(0, CROWN.y, CROWN.x, BASE - CROWN.y);
-  path.rect(CROWN.x, LOBES[1].y, 86, BASE - LOBES[1].y);
-  path.rect(272, LOBES[2].y, LOBES[2].x - 272, BASE - LOBES[2].y);
-  return path;
-}
-
-interface CloudState {
-  /** 0 → 1, the print sweeping left to right. */
-  reveal: number;
-  /** 0 → 1, how much the drifting light moves the tone. At 0 the cloud is
-   *  exactly the still frame. */
-  drift: number;
-  time: number;
-  /** Pointer, in widget units, and how strongly it thins the dots. */
-  x: number;
-  y: number;
-  press: number;
-}
-
-const STILL: CloudState = { reveal: 1, drift: 0, time: 0, x: 0, y: 0, press: 0 };
-
-/** Share of the reveal spent waiting for the sweep to reach the last dot. */
-const SWEEP = 0.7;
-const [FIRST_X, LAST_X] = [COLUMNS[0], COLUMNS[COLUMNS.length - 1]];
-
-function radiusAt({ x, y, radius }: Dot, state: CloudState): number {
-  let r = radius;
-  if (state.drift > 0) {
-    const light =
-      0.6 * Math.sin(x * 0.045 + y * 0.03 - state.time * 1.1) +
-      0.4 * Math.sin(x * 0.02 - y * 0.05 - state.time * 0.6);
-    // Scaled by the dot itself, so the faint side moves without popping.
-    r += state.drift * light * 0.6 * Math.min(1, radius / 1.5);
-  }
-  if (state.press > 0) {
-    const distance = (x - state.x) ** 2 + (y - state.y) ** 2;
-    r *= 1 - 0.75 * state.press * Math.exp(-distance / 1400);
-  }
-  if (state.reveal < 1) {
-    const wait = ((x - FIRST_X) / (LAST_X - FIRST_X)) * SWEEP;
-    const p = Math.min(1, Math.max(0, (state.reveal - wait) / (1 - SWEEP)));
-    r *= p * p * (3 - 2 * p);
-  }
-  return Math.max(0, r);
-}
-
-function drawCloud(context: CanvasRenderingContext2D, clip: Path2D, state: CloudState) {
-  const { canvas } = context;
-  const scale = canvas.width / SIZE;
-  context.setTransform(1, 0, 0, 1, 0, 0);
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  context.fillStyle = "#fff";
-
-  for (const clipped of [false, true]) {
-    context.save();
-    if (clipped) context.clip(clip);
-    /* Full dots go into one path, so overlapping ones merge without seams.
-       Only the faint ones need a fill, and an alpha, of their own. */
-    const solid = new Path2D();
-    for (const item of DOTS) {
-      if (item.clipped !== clipped) continue;
-      const r = radiusAt(item, state);
-      if (r <= 0) continue;
-      if (r >= MIN_RADIUS) {
-        solid.moveTo(item.x + r, item.y);
-        solid.arc(item.x, item.y, r, 0, Math.PI * 2);
-      } else {
-        context.globalAlpha = (r / MIN_RADIUS) ** 2;
-        context.beginPath();
-        context.arc(item.x, item.y, MIN_RADIUS, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
-    context.globalAlpha = 1;
-    context.fill(solid);
-    context.restore();
-  }
-}
+/** Where each drawing sits. They share a 240-unit frame but fill it
+ *  differently, so each is sized to the space between the outlook and the
+ *  hours, and centred there by what it shows rather than by its frame. */
+const PLACEMENT: Record<WeatherCondition, { left: number; top: number; size: number }> = {
+  Sunny: { left: 114, top: 106.5, size: 197 },
+  Cloudy: { left: 80, top: 74, size: 274 },
+  Rainy: { left: 105, top: 88, size: 216 },
+  "Partly Cloudy": { left: 98, top: 96, size: 233 },
+  Thunderstorm: { left: 110, top: 93.5, size: 206 },
+};
 
 /* ── Motion ────────────────────────────────────────────────────────────── */
 
@@ -247,13 +81,15 @@ export interface WeatherHour {
 export interface WeatherWidgetProps
   extends Omit<React.ComponentPropsWithoutRef<"section">, "children"> {
   temperature: number;
+  /** The place, under the reading. Leave it out for no location row. */
+  location?: string;
   /** The outlook. Wrap the part that matters in `<strong>`. */
   summary: React.ReactNode;
   /** The first three fit; the rest scroll. */
   forecast: WeatherHour[];
-  /** What the cloud says, for anyone who cannot see it. */
-  condition?: string;
-  /** Set false for the still frame: no entrance, no drift, no pointer. */
+  /** Picks the drawing, and names it for anyone who cannot see it. */
+  condition?: WeatherCondition;
+  /** Set false for the still frame: no entrance and no movement. */
   animated?: boolean;
 }
 
@@ -262,6 +98,7 @@ const SANS = 'var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif';
 
 export function WeatherWidget({
   temperature,
+  location,
   summary,
   forecast,
   condition = "Cloudy",
@@ -270,107 +107,43 @@ export function WeatherWidget({
   ...props
 }: WeatherWidgetProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const shownTemperature = React.useRef(temperature);
   const clipId = React.useId();
+  const art = PLACEMENT[condition];
 
   useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!root || !canvas || !context) return;
-
-    const clip = silhouette();
-    let state: CloudState = { ...STILL };
-    const draw = () => drawCloud(context, clip, state);
-
-    /* The backing store follows the rendered size and the pixel ratio. */
-    const fit = () => {
-      const size = Math.round(canvas.clientWidth * window.devicePixelRatio);
-      if (size === 0 || canvas.width === size) return;
-      canvas.width = size;
-      canvas.height = size;
-      draw();
-    };
-    const resize = new ResizeObserver(fit);
-    resize.observe(canvas);
-    fit();
-    draw();
+    if (!root || !animated) return;
 
     const media = gsap.matchMedia(root);
-    if (animated) {
-      media.add(MOTION_OK, () => {
-        state = { ...STILL, reveal: 0 };
-        draw();
-
-        const intro = gsap
-          .timeline({ paused: true, defaults: { ease: TRAVEL, duration: 0.64 } })
-          .add(rollReels(findReels(root)), 0)
-          .from("[data-summary]", { clipPath: "inset(-10% 100% -10% 0%)", duration: 0.8 }, 0.2)
-          .to(state, { reveal: 1, duration: 1.6, ease: "none" }, 0.25)
-          .to(state, { drift: 1, duration: 2.4, ease: "none" }, 1.85);
-        // Each hour brings its rule with it; the last one has none.
-        root.querySelectorAll("[data-hour]").forEach((hour, index) => {
-          const at = 0.75 + index * 0.08;
-          const rule = hour.nextElementSibling;
-          if (rule) intro.from(rule, { scaleY: 0 }, at - 0.05);
-          intro.from(hour, { clipPath: "inset(-10% 100% -10% 0%)" }, at);
-        });
-
-        const tick = (_: number, delta: number) => {
-          state.time += delta / 1000;
-          draw();
-        };
-
-        /* The entrance waits to be seen, and the drift stops when it is not. */
-        const visibility = new IntersectionObserver(([entry]) => {
-          gsap.ticker.remove(tick);
-          if (!entry.isIntersecting) return;
-          intro.play();
-          gsap.ticker.add(tick);
-        });
-        visibility.observe(root);
-
-        /* The dots thin out under the pointer, like breath on the cloud. */
-        const follow = { duration: 0.5, ease: "power2.out" };
-        const moveX = gsap.quickTo(state, "x", follow);
-        const moveY = gsap.quickTo(state, "y", follow);
-        const press = gsap.quickTo(state, "press", follow);
-        const onMove = (event: PointerEvent) => {
-          if (event.pointerType === "touch") return;
-          const box = canvas.getBoundingClientRect();
-          const x = ((event.clientX - box.left) / box.width) * SIZE;
-          const y = ((event.clientY - box.top) / box.height) * SIZE;
-          // Arriving from outside, start under the pointer rather than sliding in.
-          if (state.press < 0.01) {
-            moveX(x, x);
-            moveY(y, y);
-          } else {
-            moveX(x);
-            moveY(y);
-          }
-          press(1);
-        };
-        const onLeave = () => press(0);
-        root.addEventListener("pointermove", onMove);
-        root.addEventListener("pointerleave", onLeave);
-
-        return () => {
-          gsap.ticker.remove(tick);
-          visibility.disconnect();
-          root.removeEventListener("pointermove", onMove);
-          root.removeEventListener("pointerleave", onLeave);
-          gsap.killTweensOf(state);
-          state = { ...STILL };
-          draw();
-        };
+    media.add(MOTION_OK, () => {
+      const intro = gsap
+        .timeline({ paused: true, defaults: { ease: TRAVEL, duration: 0.64 } })
+        .add(rollReels(findReels(root)), 0)
+        .from("[data-summary]", { clipPath: "inset(-10% 100% -10% 0%)", duration: 0.8 }, 0.2)
+        .from("[data-art]", { clipPath: "inset(0% 100% 0% 0%)", duration: 1.2 }, 0.25);
+      if (root.querySelector("[data-location]")) {
+        intro.from("[data-location]", { clipPath: "inset(-10% 100% -10% 0%)" }, 0.3);
+      }
+      // Each hour brings its rule with it; the last one has none.
+      root.querySelectorAll("[data-hour]").forEach((hour, index) => {
+        const at = 0.75 + index * 0.08;
+        const rule = hour.nextElementSibling;
+        if (rule) intro.from(rule, { scaleY: 0 }, at - 0.05);
+        intro.from(hour, { clipPath: "inset(-10% 100% -10% 0%)" }, at);
       });
-    }
 
-    return () => {
-      media.revert();
-      resize.disconnect();
-    };
+      /* The entrance waits to be seen. */
+      const visibility = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        visibility.disconnect();
+        intro.play();
+      });
+      visibility.observe(root);
+      return () => visibility.disconnect();
+    });
+
+    return () => media.revert();
   }, [animated]);
 
   /* A new reading rolls only the digits that changed, and does not replay the
@@ -415,6 +188,27 @@ export function WeatherWidget({
             <Reels text={`${temperature}°`} />
           </div>
 
+          {location && (
+            <div
+              data-location
+              className="absolute left-[calc(var(--u)*43)] top-[calc(var(--u)*109)] m-0 flex h-[calc(var(--u)*19)] max-w-[calc(var(--u)*140)] items-center gap-[calc(var(--u)*7)] text-[calc(var(--u)*18.5)] leading-none tracking-[-0.028em] text-[#b4b4b4]"
+              style={{ fontFamily: MONO }}
+            >
+              <svg
+                aria-hidden
+                viewBox="4 2 16 20"
+                fill="#fff"
+                className="h-full w-[calc(var(--u)*15.2)] shrink-0"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0ZM9.2 10a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0Z"
+                />
+              </svg>
+              <span className="truncate leading-[1.3]">{location}</span>
+            </div>
+          )}
+
           <div
             data-summary
             className="absolute right-[calc(var(--u)*44)] top-[calc(var(--u)*43.1)] m-0 w-[calc(var(--u)*214)] text-right text-[calc(var(--u)*23.17)] font-[330] leading-[calc(var(--u)*28.1)] tracking-[0.005em] [&_strong]:-mr-[0.025em] [&_strong]:font-[680] [&_strong]:tracking-[0.025em]"
@@ -423,12 +217,24 @@ export function WeatherWidget({
             {summary}
           </div>
 
-          <canvas
-            ref={canvasRef}
-            role="img"
-            aria-label={condition}
-            className="pointer-events-none absolute inset-0 size-full"
-          />
+          <div data-art className="pointer-events-none absolute inset-0">
+            {/* A data URL, so there is nothing for an image pipeline to do.
+                Keyed, so a drawing never shows in another one's place. */}
+            <img
+              key={condition}
+              src={weatherArt(condition, !animated)}
+              alt={condition}
+              decoding="sync"
+              draggable={false}
+              className="absolute m-0 block max-w-none"
+              style={{
+                left: `calc(var(--u) * ${art.left})`,
+                top: `calc(var(--u) * ${art.top})`,
+                width: `calc(var(--u) * ${art.size})`,
+                height: `calc(var(--u) * ${art.size})`,
+              }}
+            />
+          </div>
 
           {/* Focusable, because a region that scrolls has to be reachable
               from the keyboard. */}

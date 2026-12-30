@@ -3,7 +3,7 @@
    the layout does not jump when the content resolves. */
 export default function Loading() {
   return (
-    <div className="mx-auto w-full max-w-(--nextra-content-width) px-4 py-10 md:px-12">
+    <div className="mx-auto w-full max-w-[1240px] px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-12">
       <span className="sr-only" role="status">
         Loading documentation
       </span>

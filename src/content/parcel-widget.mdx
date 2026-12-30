@@ -3,53 +3,13 @@ title: Parcel Widget
 description: A delivery tracker with three stops along the top and an isometric box that acts each one out.
 ---
 
-import { ComponentPreview } from "@/components/docs/component-preview"
-import { CLICommand } from "@/components/docs/cli-command"
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { PropsTable } from "@/components/docs/props-table"
-import { ParcelWidgetDemo } from "@/components/docs/demos/widgets-demo"
+<Preview name="parcel-widget" />
 
-# Parcel Widget
+## Installation
 
-Where the parcel is, and the parcel. Press a stop to move the pill to it, and
-point at the box to scan it.
+<Install name="parcel-widget" />
 
-<ComponentPreview
-  label="Parcel Widget"
-  component={<ParcelWidgetDemo />}
-  previewClassName="bg-[#f0f0f0] sm:min-h-[540px]"
-  code={`import { ParcelWidget } from "@/components/block/parcel-widget"
-
-export function Demo() {
-  return <ParcelWidget stage="transit" status={{ transit: "45 min" }} />
-}`}
-/>
-
-The box slides in along its own axis, the tape unrolls over the edge, and the
-labels are stuck on one at a time. Each stop has a move of its own: the tape
-goes on again, the box is driven through, or it is set down. The truck's speed
-lines keep running while the widget is on screen.
-
-## Install using CLI
-
-<CLICommand componentName="parcel-widget" />
-
-## Install manually
-
-<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
-
-<CodeBlock code="npm install gsap clsx tailwind-merge" />
-
-</Step>
-
-<Step step={2} title="Copy the source" source="parcel-widget">
-
-The second file, `lib/widget.tsx`, is the frame and motion code the widgets
-share. One copy serves all of them.
-
-</Step>
-
-## Fonts
+### Fonts
 
 The status is set in Inter. The component does not load it. It reads
 `--font-inter`, then looks for the family by name, then falls back to the system.
@@ -61,6 +21,16 @@ const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inte
 <html className={\`\${inter.variable}\`}>`} />
 
 ## Usage
+
+Where the parcel is, and the parcel. Press a stop to move the pill to it, and
+point at the box to scan it.
+
+<Example name="parcel-widget" />
+
+The box slides in along its own axis, the tape unrolls over the edge, and the
+labels are stuck on one at a time. Each stop has a move of its own: the tape
+goes on again, the box is driven through, or it is set down. The truck's speed
+lines keep running while the widget is on screen.
 
 ### Sizing
 
@@ -88,23 +58,16 @@ in perspective, so it needs no skewing of its own.
 Set `animated={false}` for a widget with no entrance and nothing that repeats.
 Its states still change when used; they do so at once.
 
-## Props
+<Notes name="parcel-widget" />
 
-<PropsTable
-  caption="ParcelWidget"
-  data={[
-    { prop: "stage", type: "\"packed\" | \"transit\" | \"delivered\"", defaultValue: "\"transit\"", description: "Where the parcel is." },
-    { prop: "status", type: "Partial<Record<ParcelStage, string>>", description: "What the pill says at each stop. About nine characters fit." },
-    { prop: "carrier", type: "React.ReactNode", defaultValue: "<DhlMark />", description: "SVG for the stickers, on a 24-unit square." },
-    { prop: "carrierColor", type: "string", defaultValue: "\"#ffcc00\"", description: "Sticker colour." },
-    { prop: "onStageChange", type: "(stage: ParcelStage) => void", description: "Called when a stop is pressed." },
-    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
-    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
-  ]}
-/>
+## Anatomy
 
-## Notes
+<Anatomy name="parcel-widget" />
 
-- **It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.
-- **The default sticker is DHL's trademark.** It is there to show the artwork in place. Pass your own `carrier` before you ship.
-- **Under `prefers-reduced-motion`** the widget shows its still frame.
+## API
+
+<Api name="parcel-widget" />
+
+## Keyboard
+
+<Keyboard name="parcel-widget" />

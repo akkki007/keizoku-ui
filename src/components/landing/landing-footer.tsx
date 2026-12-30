@@ -12,13 +12,14 @@ const COLUMNS = [
       { label: "Introduction", href: "/docs/introduction" },
       { label: "Installation", href: "/docs/installation" },
       { label: "Manual setup", href: "/docs/manual-setup" },
-      { label: "CLI", href: "/docs/cli" },
+      { label: "MCP server", href: "/docs/mcp" },
       { label: "Theming", href: "/docs/theming" },
     ],
   },
   {
     title: "Components",
     links: [
+      { label: "All components", href: "/docs/components" },
       { label: "Effort Slider", href: "/docs/effort-slider" },
       { label: "Socials", href: "/docs/socials" },
       { label: "Weather Widget", href: "/docs/weather-widget" },

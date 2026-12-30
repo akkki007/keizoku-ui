@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Pixel, PixelIcon } from "@/components/landing/pixel";
 
 const LINKS = [
-  { label: "Components", href: "/docs/socials" },
+  { label: "Components", href: "/docs/components" },
   { label: "Theming", href: "/docs/theming" },
   { label: "Install", href: "/docs/installation" },
   { label: "CLI", href: "/docs/cli" },

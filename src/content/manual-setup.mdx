@@ -3,16 +3,12 @@ title: Manual setup
 description: Tailwind v4, the cn helper and the motion variables, without the shadcn CLI.
 ---
 
-import { CodeBlock, Step } from "@/components/docs/code-block"
-
-# Manual setup
-
 `npx shadcn@latest init` does all of this in one command, and
 [Installation](/docs/installation) is the shorter road. This page is for
 projects that are not using the CLI — a different framework, an existing design
 system, or a codebase where `init` would touch more than you want.
 
-<Step step={1} title="Install Tailwind CSS v4" copyText="npm install tailwindcss @tailwindcss/postcss postcss">
+## 1. Install Tailwind CSS v4
 
 Keizoku targets **Tailwind v4**. Components use `@theme inline` variables and
 arbitrary-property syntax that v3 does not understand, so v3 is not supported —
@@ -30,9 +26,7 @@ export default config;`} />
 
 <CodeBlock language="css" title="src/app/globals.css" code={`@import "tailwindcss";`} />
 
-</Step>
-
-<Step step={2} title="Define the semantic tokens">
+## 2. Define the semantic tokens
 
 Components are written against shadcn's names. If your project does not already
 have them, this is the minimum set — with whatever values suit your design. The
@@ -74,9 +68,7 @@ ones below are neutral placeholders, not Keizoku's.
 A `.dark` block with the same names flipped gives you dark mode. Components
 read these; they never define them.
 
-</Step>
-
-<Step step={3} title="Add the motion variables">
+## 3. Add the motion variables
 
 The one thing Keizoku brings that shadcn does not. The CLI merges this for you
 on install; paste it if you are copying source by hand.
@@ -99,9 +91,7 @@ on install; paste it if you are copying source by hand.
   }
 }`} />
 
-</Step>
-
-<Step step={4} title="Create the cn helper" copyText="npm install clsx tailwind-merge">
+## 4. Create the cn helper
 
 `clsx` resolves conditional class names; `tailwind-merge` resolves conflicts
 between them, so a `className` prop can override a component's own classes
@@ -112,15 +102,12 @@ work.
 <CodeBlock code="npm install clsx tailwind-merge" />
 
 <CodeBlock language="typescript" title="src/lib/utils.ts" code={`import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }`} />
 
-</Step>
-
-<Step step={5} title="Install the shared runtime" copyText="npm install gsap lucide-react">
+## 5. Install the shared runtime
 
 <CodeBlock code="npm install gsap lucide-react" />
 
@@ -130,6 +117,4 @@ export function cn(...inputs: ClassValue[]) {
 | `lucide-react` | icons, at 1.5px stroke to match the hairline weight |
 
 Individual components may pull one more — `next-themes` for `ModeToggle`, for
-instance. Each component page lists its own under *Install manually*.
-
-</Step>
+instance. Each component page lists its own under Installation.

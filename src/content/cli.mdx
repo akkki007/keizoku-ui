@@ -1,12 +1,7 @@
 ---
 title: CLI
-description: Install Keizoku components with the shadcn CLI, or let an agent do it over MCP.
+description: What the shadcn CLI does with a Keizoku component, and what is in the registry it reads.
 ---
-
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { CLICommand } from "@/components/docs/cli-command"
-
-# CLI
 
 Keizoku publishes a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry).
 Every component is a JSON manifest at `https://keizoku.akkki.tech/r/<name>.json`
@@ -14,11 +9,11 @@ holding its source, the files it imports, and the npm packages it needs.
 
 ## Add a component
 
-<CLICommand componentName="socials" />
+<Command run="shadcn@latest add https://keizoku.akkki.tech/r/socials.json" />
 
 Or by name, once the registry is in `components.json`:
 
-<CodeBlock code="npx shadcn@latest add @keizoku/socials" />
+<Command run="shadcn@latest add @keizoku/socials" />
 
 The CLI writes the component to your `components` alias, writes each imported
 file to its own target — `@/lib/utils`, `@/components/ui/…` — and installs the
@@ -31,36 +26,13 @@ exists without leaving the terminal.
 
 <CodeBlock code="curl -s https://keizoku.akkki.tech/r/registry.json | jq '.items[].name'" />
 
-## MCP server
+## With an agent
 
-The shadcn MCP server lets an AI assistant browse and install from registries
-in natural language — *"add the Keizoku socials rail to this project"* — rather than
-you copying a URL.
+Keizoku has an [MCP server](/docs/mcp) of its own, which knows what every
+component is for and what its props do. The shadcn MCP server works too, and
+reads this registry once `@keizoku` is in `components.json`.
 
-<Step step={1} title="Register the registry">
-
-<CodeBlock language="json" title="components.json" code={`{
-  "registries": {
-    "@keizoku": "https://keizoku.akkki.tech/r/{name}.json"
-  }
-}`} />
-
-</Step>
-
-<Step step={2} title="Initialise the server">
-
-<CodeBlock code="npx shadcn@latest mcp init" />
-
-</Step>
-
-<Step step={3} title="Point your client at it">
-
-<CodeBlock code="npx shadcn@latest mcp init --client claude" />
-
-Swap `claude` for `cursor`, `vscode` or `codex` depending on where you work.
-Restart the client afterwards — most read their MCP config only at startup.
-
-</Step>
+<Command run="shadcn@latest mcp init" />
 
 ## Manifest shape
 
@@ -90,4 +62,4 @@ because they are the same files. The theme item is read out of
 rewrites your palette to Keizoku's; leaving it out means components adopt
 yours. See [Theming](/docs/theming).
 
-<CodeBlock code='npx shadcn@latest add "https://keizoku.akkki.tech/r/theme.json"' />
+<Command run="shadcn@latest add https://keizoku.akkki.tech/r/theme.json" />

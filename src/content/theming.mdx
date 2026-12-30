@@ -3,11 +3,6 @@ title: Theming
 description: Keizoku's palette is optional. What the theme item changes, and how to take only part of it.
 ---
 
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { TokensSource } from "@/components/docs/tokens-source"
-
-# Theming
-
 Components ship with no palette. They read `background`, `foreground`,
 `border`, `muted`, `primary` and `accent` from your project, so a Keizoku
 component in a blue product looks like part of that product, not like this site.
@@ -16,7 +11,7 @@ The look on this site is a separate thing you can opt into.
 
 ## Take the whole theme
 
-<CodeBlock code='npx shadcn@latest add "https://keizoku.akkki.tech/r/theme.json"' />
+<Command run="shadcn@latest add https://keizoku.akkki.tech/r/theme.json" />
 
 The CLI writes the values into your own stylesheet — the warm `sumi` neutral
 ramp, the vermilion `shu` accent, both themes, and a 6px `--radius`. Nothing is
@@ -65,16 +60,14 @@ Geist carries display and body; **Geist Mono carries every piece of meta text** 
 labels, dates, counts, coordinates, status. That pairing is doing most of the
 identity work, and two grotesks would read as a mistake.
 
-<Step step={1} title="Load the fonts">
+### Load the fonts
 
 <CodeBlock language="tsx" title="src/app/layout.tsx" code={`import { Geist, Geist_Mono } from "next/font/google";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });`} />
 
-</Step>
-
-<Step step={2} title="Point the token at them">
+### Point the token at them
 
 <CodeBlock language="css" title="src/app/globals.css" code={`:root {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -86,25 +79,19 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
   --font-mono: var(--font-mono);
 }`} />
 
-</Step>
-
 ## Dark mode
 
 Components decide nothing about which theme is active; they read `.dark` on the
 document like any shadcn component. `ModeToggle` is the only one that needs a
 provider.
 
-<Step step={1} title="Install next-themes" copyText="npm install next-themes">
+### Install next-themes
 
 <CodeBlock code="npm install next-themes" />
 
-</Step>
-
-<Step step={2} title="Mount the provider">
+### Mount the provider
 
 <CodeBlock language="tsx" title="src/components/theme-provider.tsx" code={`"use client";
-
-import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -131,8 +118,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 `suppressHydrationWarning` is required and is not a workaround: `next-themes`
 writes the class before paint, so the server markup never matches. It suppresses
 the warning on that one element only.
-
-</Step>
 
 ## Motion
 

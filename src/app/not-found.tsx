@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommandMenuProvider } from "@/components/docs/command-menu";
-import { collectNavigation, getDocsPageMap } from "@/components/docs/navigation";
+import { PAGES } from "@/components/docs/navigation";
 import { SiteNavbar } from "@/components/site/site-navbar";
 
 export const metadata: Metadata = {
@@ -11,11 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function NotFound() {
-  const navigation = collectNavigation(await getDocsPageMap());
-
+export default function NotFound() {
   return (
-    <CommandMenuProvider navigation={navigation}>
+    <CommandMenuProvider navigation={PAGES}>
       <SiteNavbar />
       <main className="flex min-h-[calc(100svh-49px)] flex-col items-center justify-center px-6 text-center">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-meta">

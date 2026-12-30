@@ -55,6 +55,13 @@ token names your project already defines — `background`, `foreground`, `border
 rather than dragging this palette in with it. The only CSS a component brings
 is six motion variables, and the CLI merges those for you.
 
+Working with a coding agent? The [MCP server](https://keizoku.akkki.tech/docs/mcp)
+lets it look components up and install them:
+
+```bash
+claude mcp add --transport http keizoku https://keizoku.akkki.tech/mcp
+```
+
 Want the warm-paper look as well? That is one optional command:
 
 ```bash
@@ -98,6 +105,10 @@ it reaches, collects the npm packages it needs, rewrites `/public` asset paths t
 absolute URLs, and writes one manifest per component. The file name becomes the
 registry name, so it must be kebab-case.
 
+Then describe it in `src/lib/catalog.ts` and give it a demo in
+`src/components/docs/demos/index.tsx`. That puts it in the sidebar, on the All
+components page and in the MCP server.
+
 A component and its documented source cannot drift apart — the docs page loads
 the same manifest the CLI installs.
 
@@ -105,13 +116,14 @@ the same manifest the CLI installs.
 
 ```
 src/
-  app/            site and /docs route
+  app/            site, /docs, /preview and the /mcp endpoint
   components/
     ui/           primitives — installable
     block/        composed components — installable
     docs/         documentation chrome, not shipped
     site/         this site's own chrome, not shipped
-  content/        MDX docs; _meta.tsx sets sidebar order
+  lib/catalog.ts  every component described once: read by the docs and the MCP server
+  content/        MDX docs; components/docs/navigation.ts sets sidebar order
   styles/         the token layer; the theme registry item is generated from it
 scripts/          registry generator
 skills/           the nine craft skills, with taste dials reset

@@ -3,40 +3,13 @@ title: Pricing Section
 description: Plans with a monthly and yearly switch, and testimonials, framed over a painted ground.
 ---
 
-import { BlockPreview } from "@/components/docs/block-preview"
-import { CLICommand } from "@/components/docs/cli-command"
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { PropsTable } from "@/components/docs/props-table"
+<Preview name="pricing-section" />
 
-# Pricing Section
+## Installation
 
-Three plans, a switch between monthly and yearly, and two people who took one.
+<Install name="pricing-section" />
 
-<BlockPreview name="pricing-section" title="Pricing section" height={1808} />
-
-Switching rolls only the digits that differ. Photographs move a little closer
-under the pointer.
-
-## Install using CLI
-
-<CLICommand componentName="pricing-section" />
-
-## Install manually
-
-<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
-
-<CodeBlock code="npm install gsap clsx tailwind-merge" />
-
-</Step>
-
-<Step step={2} title="Copy the source" source="pricing-section">
-
-The second file, `lib/widget.tsx`, has the rolling digits, and is shared with
-the widgets.
-
-</Step>
-
-## Fonts
+### Fonts
 
 Text is set in Inter, with its single-storey a. The component does not load it. It reads
 `--font-inter`, then looks for the family by name, then falls back to the system.
@@ -48,6 +21,13 @@ const font = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter
 <html className={font.variable}>`} />
 
 ## Usage
+
+Three plans, a switch between monthly and yearly, and two people who took one.
+
+<Example name="pricing-section" />
+
+Switching rolls only the digits that differ. Photographs move a little closer
+under the pointer.
 
 ### Your own plans
 
@@ -88,60 +68,16 @@ The panels are exported by themselves, for a page with a frame of its own.
 
 Give `video` a `src` and the round button plays it. Without one it is a picture.
 
-## Props
+<Notes name="pricing-section" />
 
-<PropsTable
-  caption="PricingSection"
-  data={[
-    { prop: "pricing", type: "PricingPanelProps", description: "Everything for the first panel." },
-    { prop: "testimonials", type: "TestimonialsPanelProps", description: "Everything for the second." },
-    { prop: "backdrop", type: "string", description: "Picture behind the frame." },
-    { prop: "className", type: "string", description: "Merged onto the outer element." },
-  ]}
-/>
+## Anatomy
 
-<PropsTable
-  caption="PricingPanel"
-  data={[
-    { prop: "title", type: "React.ReactNode", description: "The heading on the banner." },
-    { prop: "description", type: "React.ReactNode", description: "Under the heading." },
-    { prop: "plans", type: "Plan[]", description: "Three fit side by side." },
-    { prop: "currency", type: "string", defaultValue: "\"$\"", description: "Set before every price." },
-    { prop: "yearlyLabel", type: "string", defaultValue: "\"Yearly (Save 20%)\"", description: "The right-hand side of the switch." },
-    { prop: "defaultYearly", type: "boolean", defaultValue: "true", description: "Which side it starts on." },
-    { prop: "banner", type: "string", description: "Picture behind the heading." },
-  ]}
-/>
+<Anatomy name="pricing-section" />
 
-<PropsTable
-  caption="Plan"
-  data={[
-    { prop: "name", type: "string", description: "Has to be unique." },
-    { prop: "description", type: "string", description: "Two lines." },
-    { prop: "monthly", type: "number", description: "Price a month, paid monthly." },
-    { prop: "yearly", type: "number", description: "Price a month, paid yearly." },
-    { prop: "action", type: "string", description: "The button." },
-    { prop: "href", type: "string", description: "Where the button goes." },
-    { prop: "note", type: "string", description: "The small print beside the button." },
-    { prop: "noteHref", type: "string", description: "Where the small print goes. The button's address if left out." },
-    { prop: "features", type: "string[]", description: "What is included." },
-  ]}
-/>
+## API
 
-<PropsTable
-  caption="TestimonialsPanel"
-  data={[
-    { prop: "label", type: "string", defaultValue: "\"Testimonials\"", description: "The small tag." },
-    { prop: "title", type: "React.ReactNode", description: "The heading." },
-    { prop: "image", type: "{ src, alt }", description: "The square photograph." },
-    { prop: "action", type: "{ label, href }", description: "The button." },
-    { prop: "quote", type: "{ text, name, role, avatar, stars? }", description: "The white card." },
-    { prop: "video", type: "{ poster, name, role, src? }", description: "The tall picture. Plays when it has a src." },
-  ]}
-/>
+<Api name="pricing-section" />
 
-## Notes
+## Keyboard
 
-- **Replace the people.** The names and the quote are made up, and the faces are stock photographs from Unsplash. Put real customers in before you publish.
-- **The painted pictures are original** and come with the component. They load from this site until you host them yourself.
-- **It is light in both themes.** It does not read your tokens.
+<Keyboard name="pricing-section" />

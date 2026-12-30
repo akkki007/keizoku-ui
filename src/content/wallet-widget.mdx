@@ -3,68 +3,13 @@ title: Wallet Widget
 description: A crypto balance with rolling digits, a stack of coins that open one at a time, and swap and send.
 ---
 
-import { ComponentPreview } from "@/components/docs/component-preview"
-import { CLICommand } from "@/components/docs/cli-command"
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { PropsTable } from "@/components/docs/props-table"
-import { WalletWidgetDemo } from "@/components/docs/demos/widgets-demo"
+<Preview name="wallet-widget" />
 
-# Wallet Widget
+## Installation
 
-A balance, what it did today, and two actions. Point at a coin and the whole
-readout rolls to that coin.
+<Install name="wallet-widget" />
 
-<ComponentPreview
-  label="Wallet Widget"
-  component={<WalletWidgetDemo />}
-  previewClassName="bg-[#f0f0f0] sm:min-h-[540px]"
-  code={`import {
-  BitcoinMark,
-  BnbMark,
-  EthereumMark,
-  UsdcMark,
-  WalletWidget,
-} from "@/components/block/wallet-widget"
-
-export function Demo() {
-  return (
-    <WalletWidget
-      coins={[
-        { name: "Bitcoin", balance: 6240.5, change: 38.9, mark: <BitcoinMark /> },
-        { name: "BNB", balance: 1318.75, change: -6.24, mark: <BnbMark /> },
-        { name: "USD Coin", balance: 2500, change: 0.12, mark: <UsdcMark /> },
-        { name: "Ethereum", balance: 1940.75, change: 12.54, mark: <EthereumMark /> },
-      ]}
-    />
-  )
-}`}
-/>
-
-The coins are dealt from one stack, the balance rolls into place, and the rules
-draw themselves in. The swap arrows turn half a circle under the pointer and a
-full one on each press; the send arrow leaves through the top of its box and
-comes back from below.
-
-## Install using CLI
-
-<CLICommand componentName="wallet-widget" />
-
-## Install manually
-
-<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
-
-<CodeBlock code="npm install gsap clsx tailwind-merge" />
-
-</Step>
-
-<Step step={2} title="Copy the source" source="wallet-widget">
-
-The second file, `lib/widget.tsx`, is the frame and motion code the widgets
-share. One copy serves all of them.
-
-</Step>
-
-## Fonts
+### Fonts
 
 Text is set in Instrument Sans, slightly narrowed. The component does not load
 it. It reads `--font-instrument-sans`, then looks for the family by name, then
@@ -81,6 +26,16 @@ const instrumentSans = Instrument_Sans({
 <html className={\`\${instrumentSans.variable}\`}>`} />
 
 ## Usage
+
+A balance, what it did today, and two actions. Point at a coin and the whole
+readout rolls to that coin.
+
+<Example name="wallet-widget" />
+
+The coins are dealt from one stack, the balance rolls into place, and the rules
+draw themselves in. The swap arrows turn half a circle under the pointer and a
+full one on each press; the send arrow leaves through the top of its box and
+comes back from below.
 
 ### Sizing
 
@@ -99,34 +54,16 @@ them when the wallet holds more than it shows.
 Set `animated={false}` for a widget with no entrance and nothing that repeats.
 Its states still change when used; they do so at once.
 
-## Props
+<Notes name="wallet-widget" />
 
-<PropsTable
-  caption="WalletWidget"
-  data={[
-    { prop: "coins", type: "Coin[]", description: "Shown as the stack. Four fit as drawn." },
-    { prop: "balance", type: "number", defaultValue: "sum of coins", description: "Total shown at rest." },
-    { prop: "change", type: "number", defaultValue: "sum of coins", description: "Today's movement. Red when negative." },
-    { prop: "currency", type: "string", defaultValue: "\"$\"", description: "Set before every amount." },
-    { prop: "onSwap", type: "() => void", description: "Called by Swap." },
-    { prop: "onSend", type: "() => void", description: "Called by Send." },
-    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
-    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
-  ]}
-/>
+## Anatomy
 
-<PropsTable
-  caption="Coin"
-  data={[
-    { prop: "name", type: "string", description: "Read aloud with the balance. Has to be unique." },
-    { prop: "balance", type: "number", description: "Held in this coin, in the display currency." },
-    { prop: "change", type: "number", description: "Today's movement for this coin." },
-    { prop: "mark", type: "React.ReactNode", description: "Fills the disc." },
-  ]}
-/>
+<Anatomy name="wallet-widget" />
 
-## Notes
+## API
 
-- **It looks the same in both themes.** The widget does not read your tokens; it is an object with its own finish.
-- **Coins are reachable from the keyboard.** Focusing one shows its balance, as pointing does.
-- **Under `prefers-reduced-motion`** the widget shows its still frame.
+<Api name="wallet-widget" />
+
+## Keyboard
+
+<Keyboard name="wallet-widget" />

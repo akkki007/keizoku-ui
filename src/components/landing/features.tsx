@@ -12,7 +12,7 @@ const FEATURES = [
     index: "Source you own",
     title: "We write the components. You keep them.",
     body: "Each one installs as source, not as a dependency. Read it, change it, and delete the parts you do not need.",
-    links: [{ label: "Browse components", href: "/docs/socials" }],
+    links: [{ label: "Browse components", href: "/docs/components" }],
     art: <StickerArt />,
   },
   {

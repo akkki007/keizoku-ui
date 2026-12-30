@@ -1,0 +1,47 @@
+---
+title: MCP server
+description: The docs, for your coding agent. It can find the right component, read what every prop does, and install it with the shadcn CLI.
+---
+
+## Connect
+
+The server is at `https://keizoku.akkki.tech/mcp` and speaks Streamable HTTP. It
+is free, and there is no key.
+
+<AgentConnect />
+
+Any other client that takes a remote MCP server by its address works the same
+way. Most only read their configuration at the start, so open a new session
+afterwards.
+
+## Tools
+
+There are four, and all of them only read. The server never touches your
+project. Your agent installs with the CLI, so you see each file as it arrives.
+
+| Tool | Does |
+| --- | --- |
+| `list_components` | Lists every component and what it is for. Takes a query, such as *pricing* or *upload files*, and puts the best matches first. |
+| `get_component` | One component in full: the install command, an example, its parts, its props and its keys. |
+| `get_component_source` | The files the CLI would write, for when it cannot run. Can be asked for one file. |
+| `get_setup` | What a project needs before its first component. |
+
+## Try it
+
+Say what you want on screen, and let the agent pick.
+
+<CodeBlock language="markdown" code={`Add a page where people can choose a plan and switch between monthly and
+yearly. Use Keizoku.
+
+Which Keizoku component would show a delivery on its way?
+
+Put a Keizoku effort slider in the composer, without the galaxy at the end.`} />
+
+## Without a client
+
+It is plain JSON over HTTP, so a terminal will do to check that it answers.
+
+<CodeBlock language="bash" code={`curl -s https://keizoku.akkki.tech/mcp \\
+  -H "Content-Type: application/json" \\
+  -H "Accept: application/json, text/event-stream" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`} />

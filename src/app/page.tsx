@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CommandMenuProvider } from "@/components/docs/command-menu";
-import { collectNavigation, getDocsPageMap } from "@/components/docs/navigation";
+import { PAGES } from "@/components/docs/navigation";
 import { Deeper } from "@/components/landing/deeper";
 import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
@@ -56,9 +56,7 @@ const structuredData = {
   ],
 };
 
-export default async function Home() {
-  const navigation = collectNavigation(await getDocsPageMap());
-
+export default function Home() {
   return (
     <div className={hostGrotesk.variable}>
       <script
@@ -66,7 +64,7 @@ export default async function Home() {
         // Serialised from a literal defined above, never from user input.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <CommandMenuProvider navigation={navigation}>
+      <CommandMenuProvider navigation={PAGES}>
         <SiteNavbar />
         <main>
           <Hero />

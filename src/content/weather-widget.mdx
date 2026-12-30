@@ -3,67 +3,13 @@ title: Weather Widget
 description: A square weather readout with a halftone cloud, rolling digits and a scrolling hourly strip.
 ---
 
-import { ComponentPreview } from "@/components/docs/component-preview"
-import { CLICommand } from "@/components/docs/cli-command"
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { PropsTable } from "@/components/docs/props-table"
-import { WeatherWidgetDemo } from "@/components/docs/demos/weather-widget-demo"
+<Preview name="weather-widget" />
 
-# Weather Widget
+## Installation
 
-The current temperature, a one-line outlook, a cloud printed as a halftone, and
-the hours ahead. Move the pointer over the cloud to thin it out; scroll the
-hours sideways.
+<Install name="weather-widget" />
 
-<ComponentPreview
-  label="Weather widget"
-  component={<WeatherWidgetDemo />}
-  previewClassName="bg-[#d5d5d5] sm:min-h-[520px]"
-  code={`import { WeatherWidget } from "@/components/block/weather-widget"
-
-export function Demo() {
-  return (
-    <WeatherWidget
-      temperature={15}
-      summary={<>No rain is expected in the next <strong>2 hours</strong></>}
-      forecast={[
-        { time: "13:00", temperature: 14 },
-        { time: "14:00", temperature: 14 },
-        { time: "15:00", temperature: 13 },
-        { time: "16:00", temperature: 12 },
-        { time: "17:00", temperature: 12 },
-      ]}
-    />
-  )
-}`}
-/>
-
-GSAP runs one timeline: the digits roll into place, the outlook wipes in, the
-cloud prints from left to right, and the rules draw down between the hours.
-After that a slow light drifts across the cloud by changing the size of its
-dots. The entrance waits until the widget is on screen, and the drift stops
-when it leaves.
-
-## Install using CLI
-
-<CLICommand componentName="weather-widget" />
-
-## Install manually
-
-<Step step={1} title="Install dependencies" copyText="npm install gsap clsx tailwind-merge">
-
-<CodeBlock code="npm install gsap clsx tailwind-merge" />
-
-</Step>
-
-<Step step={2} title="Copy the source" source="weather-widget">
-
-The cloud is drawn on a canvas from a table in the source, so there is no image
-to host.
-
-</Step>
-
-## Fonts
+### Fonts
 
 The numbers are set in Anonymous Pro and the outlook in Inter. The component
 does not load either one. It reads `--font-anonymous-pro` and `--font-inter`,
@@ -82,6 +28,18 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 ## Usage
 
+The current temperature, a one-line outlook, a cloud printed as a halftone, and
+the hours ahead. Move the pointer over the cloud to thin it out; scroll the
+hours sideways.
+
+<Example name="weather-widget" />
+
+GSAP runs one timeline: the digits roll into place, the outlook wipes in, the
+cloud prints from left to right, and the rules draw down between the hours.
+After that a slow light drifts across the cloud by changing the size of its
+dots. The entrance waits until the widget is on screen, and the drift stops
+when it leaves.
+
 ### Sizing
 
 The widget fills its container up to 425px and scales as one object. Set a
@@ -99,31 +57,16 @@ does not play again.
 Set `animated={false}` for a widget with no entrance, drift or pointer
 response.
 
-## Props
+<Notes name="weather-widget" />
 
-<PropsTable
-  caption="WeatherWidget"
-  data={[
-    { prop: "temperature", type: "number", description: "The current reading. A new value rolls in." },
-    { prop: "summary", type: "React.ReactNode", description: "The outlook, up to two lines. Wrap the part that matters in <strong>." },
-    { prop: "forecast", type: "WeatherHour[]", description: "The hours ahead. The first three fit; the rest scroll." },
-    { prop: "condition", type: "string", defaultValue: '"Cloudy"', description: "Accessible name for the cloud." },
-    { prop: "animated", type: "boolean", defaultValue: "true", description: "Set false for the still frame." },
-    { prop: "className", type: "string", description: "Merged onto the outer section. Use it to change the maximum width." },
-  ]}
-/>
+## Anatomy
 
-<PropsTable
-  caption="WeatherHour"
-  data={[
-    { prop: "time", type: "string", description: "Shown as given, such as 13:00." },
-    { prop: "temperature", type: "number", description: "The reading for that hour, in the same unit as the current one." },
-  ]}
-/>
+<Anatomy name="weather-widget" />
 
-## Notes
+## API
 
-- **It is black in both themes.** Unlike the other components, the widget does not read your tokens. It has its own finish, like the hardware it imitates.
-- **The cloud is the only artwork.** `condition` changes what a screen reader hears, not what is drawn.
-- **The hours are reachable from the keyboard.** Tab to the strip and use the arrow keys.
-- **Under `prefers-reduced-motion`** the widget shows its still frame.
+<Api name="weather-widget" />
+
+## Keyboard
+
+<Keyboard name="weather-widget" />

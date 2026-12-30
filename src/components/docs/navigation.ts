@@ -1,33 +1,46 @@
-import { cache } from "react";
-import { getPageMap } from "nextra/page-map";
+import { CATALOG, SECTIONS } from "@/lib/catalog";
+import type { IconName } from "@/components/landing/pixel";
 import type { NavEntry } from "./command-menu";
+import { isGroup, type NavGroup, type NavNode } from "./navigation-types";
 
-export const getDocsPageMap = cache(async () => getPageMap("/docs"));
+export type { NavGroup, NavLink, NavNode } from "./navigation-types";
 
-/** Flatten the page map into the list the palette shows before you type,
- *  keeping each page under the heading it sits beneath in the sidebar. */
-export function collectNavigation(items: unknown[]): NavEntry[] {
-  const entries: NavEntry[] = [];
-  let section: string | undefined;
+export const GUIDES: NavNode[] = [
+  { label: "Introduction", href: "/docs/introduction", icon: "book" },
+  { label: "Installation", href: "/docs/installation", icon: "download" },
+  { label: "All components", href: "/docs/components", icon: "grid" },
+  {
+    label: "Guides",
+    icon: "ruler",
+    links: [
+      { label: "Theming", href: "/docs/theming" },
+      { label: "Manual setup", href: "/docs/manual-setup" },
+      { label: "CLI", href: "/docs/cli" },
+    ],
+  },
+  { label: "MCP server", href: "/docs/mcp", icon: "plug" },
+];
 
-  for (const item of items) {
-    if (!item || typeof item !== "object") continue;
-    const node = item as { type?: unknown; title?: unknown; name?: unknown; route?: unknown };
+const SECTION_ICONS: Record<(typeof SECTIONS)[number]["id"], IconName> = {
+  widgets: "widget",
+  controls: "slider",
+  sections: "layout",
+  cards: "card",
+  links: "link",
+};
 
-    if (node.type === "separator") {
-      section = typeof node.title === "string" ? node.title : undefined;
-      continue;
-    }
-    if (typeof node.route === "string" && node.route.startsWith("/docs/")) {
-      const label =
-        typeof node.title === "string"
-          ? node.title
-          : typeof node.name === "string"
-            ? node.name
-            : node.route;
-      entries.push({ label, href: node.route, section });
-    }
-  }
+export const COMPONENTS: NavGroup[] = SECTIONS.map(({ id, title }) => {
+  const links = CATALOG.filter((entry) => entry.section === id).map((entry) => ({
+    label: entry.title,
+    href: `/docs/${entry.name}`,
+  }));
+  return { label: title, icon: SECTION_ICONS[id], count: links.length, links };
+});
 
-  return entries;
-}
+/** Every page in the order the sidebar lists them. The palette, the
+ *  breadcrumb and the links at the foot of a page all read this. */
+export const PAGES: NavEntry[] = [...GUIDES, ...COMPONENTS].flatMap((node) =>
+  isGroup(node)
+    ? node.links.map((link) => ({ ...link, section: node.label }))
+    : [{ label: node.label, href: node.href }],
+);

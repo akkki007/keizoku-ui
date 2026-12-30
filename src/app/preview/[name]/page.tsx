@@ -1,18 +1,15 @@
-import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  FileAttachmentsDemo,
-  PlaceCardDemo,
-  PricingSectionDemo,
-  SignUpDemo,
-} from "@/components/docs/demos/block-demos";
+import { DEMOS } from "@/components/docs/demos";
+import { getEntry } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
 
-/* A block on a page of its own, at the size of the window. The docs show
+/* A component on a page of its own, at the size of the window. The docs show
    sections through this in a frame, so a section answers to a real viewport
    there rather than to the width of the reading column. */
 
-/** shadcn's neutral tokens, which is what a fresh project would give it. */
+/** shadcn's neutral tokens, which is what a fresh project would give a
+ *  section. The rest are shown in this site's own. */
 const NEUTRAL = {
   colorScheme: "light",
   "--background": "#fff",
@@ -26,39 +23,34 @@ const NEUTRAL = {
   "--destructive": "#dc2626",
 } as React.CSSProperties;
 
-const centred = (Demo: ComponentType, ground: string) =>
-  function Centred() {
-    return (
-      <main className="grid min-h-dvh place-items-center p-6" style={{ background: ground }}>
-        <Demo />
-      </main>
-    );
-  };
-
-const BLOCKS: Record<string, { title: string; Block: ComponentType }> = {
-  "file-attachments": { title: "File Attachments", Block: centred(FileAttachmentsDemo, "#f2f2f2") },
-  "place-card": { title: "Place Card", Block: centred(PlaceCardDemo, "#fff") },
-  "pricing-section": { title: "Pricing Section", Block: PricingSectionDemo },
-  "sign-up": { title: "Sign Up", Block: SignUpDemo },
-};
-
 type Props = { params: Promise<{ name: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.keys(BLOCKS).map((name) => ({ name }));
+export const generateStaticParams = () => Object.keys(DEMOS).map((name) => ({ name }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
-  return { title: BLOCKS[name]?.title, robots: { index: false } };
+  // A second demo is named after its component, with a suffix.
+  const entry = getEntry(name.replace(/-glass$/, ""));
+  return { title: entry.title, robots: { index: false } };
 }
 
 export default async function PreviewPage({ params }: Props) {
   const { name } = await params;
-  const entry = BLOCKS[name];
+  const entry = DEMOS[name];
   if (!entry) notFound();
+  const { Demo, ground, page } = entry;
+
+  if (page) {
+    return (
+      <div style={NEUTRAL} className="text-foreground">
+        <Demo />
+      </div>
+    );
+  }
   return (
-    <div style={NEUTRAL} className="text-foreground">
-      <entry.Block />
-    </div>
+    <main className={cn("grid min-h-dvh place-items-center p-6", ground)}>
+      <Demo />
+    </main>
   );
 }

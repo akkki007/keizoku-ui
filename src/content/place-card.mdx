@@ -3,61 +3,13 @@ title: Place Card
 description: A postcard with a label, a date, a few lines of prose and a picture that leans after the pointer.
 ---
 
-import { ComponentPreview } from "@/components/docs/component-preview"
-import { CLICommand } from "@/components/docs/cli-command"
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { PropsTable } from "@/components/docs/props-table"
-import { PlaceCardDemo } from "@/components/docs/demos/block-demos"
+<Preview name="place-card" />
 
-# Place Card
+## Installation
 
-What it was like, when, and a window onto it.
+<Install name="place-card" />
 
-<ComponentPreview
-  label="Place card"
-  component={<PlaceCardDemo />}
-  previewClassName="bg-white sm:min-h-[740px]"
-  code={`import { PlaceCard } from "@/components/block/place-card"
-
-export function Demo() {
-  return (
-    <PlaceCard
-      tag="Lush and green"
-      month="JAN"
-      day={25}
-      title="Discovering peace"
-      description="Far from the city’s noise, the green mountains stretch endlessly into the horizon, blanketed with mist and silence."
-      image="/blue-ridge.webp"
-      imageAlt="Low sun over folded green hills"
-      place="Blue Ridge"
-      region="Virginia, USA"
-    />
-  )
-}`}
-/>
-
-The picture is a little larger than its window and leans after the pointer. The
-pin lifts as you arrive.
-
-## Install using CLI
-
-<CLICommand componentName="place-card" />
-
-## Install manually
-
-<Step step={1} title="Install dependencies" copyText="npm install clsx tailwind-merge">
-
-<CodeBlock code="npm install clsx tailwind-merge" />
-
-</Step>
-
-<Step step={2} title="Copy the source" source="place-card">
-
-One file, and nothing to host but your own picture.
-
-</Step>
-
-## Fonts
+### Fonts
 
 Text is set in Inter. The component does not load it. It reads
 `--font-inter`, then looks for the family by name, then falls back to the system.
@@ -70,6 +22,13 @@ const font = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter
 
 ## Usage
 
+What it was like, when, and a window onto it.
+
+<Example name="place-card" />
+
+The picture is a little larger than its window and leans after the pointer. The
+pin lifts as you arrive.
+
 ### As a link
 
 Give it an `href` and the whole card goes there.
@@ -81,27 +40,16 @@ default 16px.
 
 <CodeBlock language="tsx" code={`<PlaceCard className="text-[14px]" {...place} />`} />
 
-## Props
+<Notes name="place-card" />
 
-<PropsTable
-  caption="PlaceCard"
-  data={[
-    { prop: "title", type: "string", description: "The heading." },
-    { prop: "description", type: "string", description: "Three lines or so." },
-    { prop: "image", type: "string", description: "Picture of the place." },
-    { prop: "imageAlt", type: "string", description: "What the picture shows." },
-    { prop: "tag", type: "string", description: "The dark label, top left." },
-    { prop: "month", type: "string", description: "Three letters. Shown with day." },
-    { prop: "day", type: "string | number", description: "Shown with month." },
-    { prop: "place", type: "string", description: "Beside the pin, over the picture." },
-    { prop: "region", type: "string", description: "Under the place." },
-    { prop: "href", type: "string", description: "Makes the whole card a link." },
-    { prop: "className", type: "string", description: "Merged onto the outer element." },
-  ]}
-/>
+## Anatomy
 
-## Notes
+<Anatomy name="place-card" />
 
-- **The corners are continuous where the browser can draw them**, and round elsewhere.
-- **It is white in both themes.** It has its own finish and does not read your tokens.
-- **Under `prefers-reduced-motion`** the picture holds still.
+## API
+
+<Api name="place-card" />
+
+## Keyboard
+
+<Keyboard name="place-card" />

@@ -1,58 +1,69 @@
 ---
 title: Installation
-description: Three commands from an empty folder to a Keizoku component on the page.
+description: Add Keizoku with the shadcn CLI. Each component lands in your project as source you own, along with whatever it depends on.
 ---
 
-import { CodeBlock, Step } from "@/components/docs/code-block"
-import { CLICommand } from "@/components/docs/cli-command"
+## Set up with your agent
 
-# Installation
+Give this to your coding agent and it takes every step below for you, from
+shadcn to a first component.
 
-Keizoku components read your project's own shadcn tokens — `background`,
-`foreground`, `border`, `muted`, `primary`. There is no palette to paste in
-first and nothing to import: a component lands already themed to whatever your
-project already looks like.
+<AgentSetup />
 
-If you have a shadcn project, skip to [step 3](#add-a-component).
+## Requirements
 
-<Step step={1} title="Create the project" copyText="npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'">
+A React 19 project with TypeScript, Tailwind CSS v4 and the `@/*` path alias, on
+Next.js, Vite or anything like them. The components that move use GSAP, which
+the CLI installs for you.
 
-<CodeBlock code="npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'" />
+## 1. Set up shadcn
 
-The flags matter: `--typescript` because components ship typed props,
-`--src-dir` and `--import-alias '@/*'` because every import inside a component
-is written as `@/components/…`.
+The CLI reads `components.json` to know where files go. If your project has one,
+skip this.
 
-<CodeBlock code="cd my-app" />
+<Command run="shadcn@latest init" />
 
-</Step>
+## 2. Add a component
 
-<Step step={2} title="Initialise shadcn" copyText="npx shadcn@latest init">
+Point the CLI at a component's address. Its files land under `components/` and
+`lib/`.
 
-<CodeBlock code="npx shadcn@latest init" />
+<Command run="shadcn@latest add https://keizoku.akkki.tech/r/run-widget.json" />
 
-This writes `components.json`, sets up the Tailwind v4 token layer in your
-global stylesheet, and creates the `cn` helper at `@/lib/utils`. Pick any base
-colour you like — Keizoku does not care which, and does not overwrite it.
+Then use it like any component of your own:
 
-Doing it by hand instead? See [Manual setup](/docs/manual-setup).
+<CodeBlock language="tsx" code={`import { useState } from "react"
+import { RunWidget } from "@/components/block/run-widget"
 
-</Step>
+export function Streak() {
+  const [streak, setStreak] = useState(24)
 
-<Step step={3} title="Add a component" id="add-a-component">
+  return (
+    <RunWidget
+      label="Morning run"
+      streak={streak}
+      onLog={() => setStreak(streak + 1)}
+    />
+  )
+}`} />
 
-<CLICommand componentName="socials" />
+The first one you add also merges six motion variables into your stylesheet:
+four durations and two curves. They bring no colour, radius or font.
 
-The CLI writes the component and every file it imports into your project,
-installs the npm packages it needs, and merges in the six motion variables
-Keizoku animates on. That is the whole install — no provider, no stylesheet
-import, no token block.
+## 3. Add the theme, if you want it
 
-</Step>
+Components work without it. Those that read tokens read the ones you already
+have. The theme replaces those with Keizoku's: warm paper, a dark to match, and
+one vermilion accent.
 
-<Step step={4} title="Install by name, optionally">
+<Command run="shadcn@latest add https://keizoku.akkki.tech/r/theme.json" />
 
-Register the namespace once and you can drop the URL.
+[Theming](/docs/theming) says what it changes, and how to take only part of it.
+
+## Short names
+
+Register the `@keizoku` namespace once in `components.json`, and install by name
+from then on.
 
 <CodeBlock language="json" title="components.json" code={`{
   "registries": {
@@ -60,42 +71,15 @@ Register the namespace once and you can drop the URL.
   }
 }`} />
 
-<CodeBlock code="npx shadcn@latest add @keizoku/socials" />
+<Command run="shadcn@latest add @keizoku/run-widget" />
 
-</Step>
+## Without the CLI
 
-## What gets added to your CSS
+Every component's page has its source under Code, ready to copy. Put each file
+at the path shown over it. [Manual setup](/docs/manual-setup) covers what they
+expect to find: the `cn` helper, the motion variables and shadcn's token names.
 
-Only this, and only the first time:
+## With your agent
 
-<CodeBlock language="css" title="src/app/globals.css" code={`:root {
-  --k-dur-1: 120ms;   /* ink change: hover, press, focus */
-  --k-dur-2: 200ms;   /* travel: pill slide, rail move, tabs */
-  --k-dur-3: 320ms;   /* reveal: clip wipe, panel open */
-  --k-dur-draw: 640ms;
-  --k-ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
-  --k-ease-draw: linear;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --k-dur-1: 0.01ms;
-    --k-dur-2: 0.01ms;
-    --k-dur-3: 0.01ms;
-    --k-dur-draw: 0.01ms;
-  }
-}`} />
-
-Four durations and two curves. No colours, no radius, no font — nothing that
-can argue with your design. The reduced-motion floor is `0.01ms` rather than
-`0` so `transitionend` still fires and anything awaiting it does not hang.
-
-## Want the Keizoku look too?
-
-The components adapt to you by default. If you want it the other way round —
-warm paper, obsidian, one vermilion accent — that is a separate, optional
-command:
-
-<CodeBlock code='npx shadcn@latest add "https://keizoku.akkki.tech/r/theme.json"' />
-
-See [Theming](/docs/theming) for what it changes and how to take only part of it.
+Connect the [MCP server](/docs/mcp) and your coding agent can look components up
+as it works, rather than going by what it remembers.

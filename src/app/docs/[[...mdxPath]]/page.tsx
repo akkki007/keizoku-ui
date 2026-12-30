@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { generateStaticParamsFor, importPage } from "nextra/pages";
-import { useMDXComponents as getMDXComponents } from "@/mdx-components";
-import { SidebarSearch } from "@/components/docs/sidebar-search";
+import Link from "next/link";
+import { ContentsRuler } from "@/components/docs/contents-ruler";
+import { PAGES } from "@/components/docs/navigation";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ mdxPath?: string[] }> };
@@ -12,8 +13,6 @@ export const generateStaticParams = generateStaticParamsFor("mdxPath");
 /* Every docs page is known at build time, so anything else is a 404 rather
    than an on-demand render that would throw inside importPage. */
 export const dynamicParams = false;
-
-const Wrapper = getMDXComponents().wrapper;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { mdxPath } = await params;
@@ -62,18 +61,80 @@ export default async function DocsPage({ params }: PageProps) {
   const resolved = await params;
   // /docs itself has no page of its own; the introduction is the first entry.
   if (!resolved.mdxPath?.length) redirect("/docs/introduction");
-  const { default: MDXContent, toc, metadata, sourceCode } = await importPage(resolved.mdxPath);
+  const { default: MDXContent, toc, metadata } = await importPage(resolved.mdxPath);
+
+  const href = "/docs/" + resolved.mdxPath.join("/");
+  const position = PAGES.findIndex((page) => page.href === href);
+  const headings = (toc as { value: unknown; id: string; depth: number }[])
+    .filter((heading) => heading.depth === 2 && typeof heading.value === "string")
+    .map(({ id, value }) => ({ id, label: String(value) }));
+
   return (
-    <>
-      <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
-        <div id="main-content" tabIndex={-1}>
+    <div className="mx-auto flex max-w-[1240px] gap-12 px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+      <article
+        id="main-content"
+        tabIndex={-1}
+        data-pagefind-body
+        className="min-w-0 max-w-[920px] flex-1 outline-none"
+      >
+        <header className="max-w-[660px]">
+          <h1 className="text-[32px] font-medium leading-10 tracking-[-0.035em] text-foreground">
+            {metadata.title}
+          </h1>
+          <p className="mt-3 text-pretty text-[15px] leading-[23px] text-muted-foreground">
+            {metadata.description}
+          </p>
+        </header>
+        <div className={PROSE}>
           <MDXContent params={resolved} />
         </div>
-      </Wrapper>
-      {/* Here rather than in the layout: the wrapper renders the sidebar this
-          portals into, and the layout hydrates first. Filling the sidebar
-          before React has claimed it is a hydration mismatch. */}
-      <SidebarSearch />
-    </>
+        <Neighbours previous={PAGES[position - 1]} next={PAGES[position + 1]} />
+      </article>
+      {headings.length > 1 && (
+        <aside className="sticky top-[137px] hidden h-max w-[200px] shrink-0 self-start xl:block">
+          <ContentsRuler headings={headings} />
+        </aside>
+      )}
+    </div>
+  );
+}
+
+/* Prose is held to a measure; blocks have the whole column. Space belongs to
+   what comes above: a heading stands well clear of the last section and close
+   to its own. */
+const PROSE = [
+  "mt-9 text-[15px] leading-[23px] text-muted-foreground",
+  "[&>*+*]:mt-4 [&>h2]:mt-14 [&>h2:first-child]:mt-0 [&>h3]:mt-9",
+  "[&>:is(p,ul,ol,h2,h3)]:max-w-[660px] [&>p]:text-pretty",
+  "[&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul]:marker:text-foreground/30",
+  "[&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5",
+].join(" ");
+
+function Neighbours({
+  previous,
+  next,
+}: {
+  previous?: { label: string; href: string };
+  next?: { label: string; href: string };
+}) {
+  const card =
+    "flex-1 rounded-xl border border-border px-4 py-3 transition-colors duration-[var(--k-dur-1)] hover:bg-muted";
+  return (
+    <nav aria-label="Next and previous pages" className="mt-16 flex gap-3" data-pagefind-ignore>
+      {previous && (
+        <Link href={previous.href} className={card}>
+          <span className="block text-[12px] text-muted-foreground">Previous</span>
+          <span className="mt-0.5 block text-[14px] font-medium text-foreground">
+            {previous.label}
+          </span>
+        </Link>
+      )}
+      {next && (
+        <Link href={next.href} className={`${card} text-right`}>
+          <span className="block text-[12px] text-muted-foreground">Next</span>
+          <span className="mt-0.5 block text-[14px] font-medium text-foreground">{next.label}</span>
+        </Link>
+      )}
+    </nav>
   );
 }

@@ -19,6 +19,10 @@ export const site = {
   /** 継続 — continuation. */
   wordmark: "継続",
   url: resolveUrl(),
+  /** Where the registry and the MCP server answer. Always production, so a
+   *  command copied from a preview deployment still works. Keep in step with
+   *  REGISTRY_ORIGIN in scripts/registry.ts. */
+  origin: "https://keizoku.akkki.tech",
   tagline: "Components with staying power",
   description:
     "A React component library where the layout system is the ornament: drawn, not implied. Installs as source you own, through the shadcn CLI.",

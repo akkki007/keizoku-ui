@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PixelIcon } from "@/components/landing/pixel";
 import { cn } from "@/lib/utils";
@@ -132,7 +131,6 @@ export function DocsShell({ guides, components, pages, children }: DocsShellProp
             </nav>
             <div className="ml-auto flex items-center gap-1.5">
               <SearchTrigger className="hidden h-8 w-56 rounded-md border-transparent sm:flex" />
-              <ThemeButton />
             </div>
           </div>
         </div>
@@ -141,21 +139,6 @@ export function DocsShell({ guides, components, pages, children }: DocsShellProp
         </div>
       </div>
     </div>
-  );
-}
-
-function ThemeButton() {
-  const { resolvedTheme, setTheme } = useTheme();
-  return (
-    <button
-      type="button"
-      aria-label="Switch between light and dark"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className={iconButton}
-    >
-      <PixelIcon name="sun" className="h-3.5 dark:hidden" />
-      <PixelIcon name="moon" className="hidden h-3.5 dark:block" />
-    </button>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { useRef, useState } from "react";
 import { useCommandMenu } from "@/components/docs/command-menu";
 import { hostGrotesk } from "@/lib/fonts";
@@ -26,6 +27,7 @@ export function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const { setOpen: openSearch } = useCommandMenu();
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <header
@@ -62,6 +64,16 @@ export function SiteNavbar() {
             className={cn(cell, "border-l border-border")}
           >
             <PixelIcon name="search" className="h-4" />
+          </button>
+          {/* Which icon shows is left to CSS: the server cannot know the theme. */}
+          <button
+            type="button"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label="Switch between light and dark"
+            className={cn(cell, "cursor-pointer border-l border-border")}
+          >
+            <PixelIcon name="sun" className="h-4 dark:hidden" />
+            <PixelIcon name="moon" className="hidden h-4 dark:block" />
           </button>
           <a href={site.repository} className={cn(cell, "hidden border-l border-border sm:flex")}>
             GitHub

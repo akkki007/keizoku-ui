@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { SiteAnalytics } from "@/components/site/analytics";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -85,6 +86,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <SiteAnalytics />
       </body>
     </html>
   );

@@ -32,7 +32,7 @@ successor — a component that could ship in both has no point of view.
 Components install as source into your own project through the shadcn CLI:
 
 ```bash
-npx shadcn@latest add "https://keizoku.akkki.tech/r/navbar.json"
+npx shadcn@latest add "https://keizoku.akkki.tech/r/socials.json"
 ```
 
 Or register the namespace once in `components.json` and install by name:
@@ -46,7 +46,7 @@ Or register the namespace once in `components.json` and install by name:
 ```
 
 ```bash
-npx shadcn@latest add @keizoku/socials
+npx shadcn@latest add @keizoku/run-widget
 ```
 
 There is nothing to set up first. Components are written against the shadcn

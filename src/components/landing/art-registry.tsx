@@ -20,7 +20,7 @@ const NODES: [IconName, number, number][] = [
 ];
 
 const ITEMS: { name: string; label: string; icon: IconName }[] = [
-  { name: "navbar", label: "A bar with a notch for your brand", icon: "bar" },
+  { name: "effort-slider", label: "A slider that ends in a field of stars", icon: "stack" },
   { name: "socials", label: "A rail of marks that spreads on hover", icon: "link" },
   { name: "weather-widget", label: "A halftone cloud and the hours ahead", icon: "cloud" },
 ];

@@ -7,9 +7,9 @@
    themes — only the page background flips. */
 
 .keizoku-docs {
-  /* Our own bar is fixed at 56px and Nextra offsets its sidebar and TOC
-     from this value. */
-  --nextra-navbar-height: 56px;
+  /* Our own bar is 48px and its rule. It sticks to the top, and Nextra offsets
+     its sidebar and TOC from this value. */
+  --nextra-navbar-height: 49px;
   /* The docs controls band, below md only. Nextra's mobile panel has to
      clear it as well as the site bar, so both read the same number. */
   --docs-bar-height: 48px;
@@ -57,10 +57,6 @@
   --x-color-primary-600: var(--brand-text);
   --x-color-primary-700: var(--brand-text);
   --x-color-primary-800: var(--brand-text);
-
-  /* The site bar is fixed and therefore out of flow; Nextra positions its
-     sticky sidebar and TOC against the same value. */
-  padding-top: var(--nextra-navbar-height);
 
   color: var(--foreground);
   font-family: var(--font-sans);

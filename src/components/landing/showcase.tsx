@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { NavbarDemo } from "@/components/docs/demos/navbar-demo";
+import { EffortSliderDemo } from "@/components/docs/demos/effort-slider-demo";
 import { SocialsDemo } from "@/components/docs/demos/socials-demo";
 import { WeatherWidgetDemo } from "@/components/docs/demos/weather-widget-demo";
 import { ModeToggle } from "@/components/ui/mode-toggle";
@@ -37,22 +37,16 @@ const EXHIBITS: Exhibit[] = [
     demo: <WeatherWidgetDemo />,
   },
   {
-    id: "navbar",
-    label: "Navbar",
-    icon: "bar",
+    id: "effort-slider",
+    label: "Effort Slider",
+    icon: "stack",
     sprite: "torii",
-    claim: "A header whose rule dips into a notch, then carries on.",
-    figure: "SVG",
-    figureNote: "The rule is a stroke, because a border cannot bend.",
-    line: "One line, edge to edge, that makes room for your brand.",
+    claim: "A slider for how hard a model should think.",
+    figure: "6",
+    figureNote: "Stops, and the last one is a different place.",
+    line: "Drag it to the end and the track fills with stars.",
     caption: "Live component",
-    demo: (
-      /* The navbar answers to the viewport, not its container, so on wide
-         screens it is laid out at its natural width and scaled to fit. */
-      <div className="md:[zoom:0.62]">
-        <NavbarDemo />
-      </div>
-    ),
+    demo: <EffortSliderDemo />,
   },
   {
     id: "socials",

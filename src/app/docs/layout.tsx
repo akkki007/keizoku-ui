@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Layout } from "nextra-theme-docs";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import { DocsBar } from "@/components/docs/docs-bar";
+import { DocsFooter } from "@/components/docs/docs-footer";
 import { CommandMenuProvider } from "@/components/docs/command-menu";
 import { collectNavigation, getDocsPageMap } from "@/components/docs/navigation";
 import "nextra-theme-docs/style.css";
@@ -12,10 +13,10 @@ export default async function DocsLayout({ children }: { children: ReactNode }) 
 
   return (
     <div className="keizoku-docs">
-      {/* The site's own bar stays; Nextra's is dropped so there is one
-          navigation system on the page rather than two stacked. */}
-      <SiteNavbar />
       <CommandMenuProvider navigation={collectNavigation(pageMap)}>
+        {/* The site's own bar stays; Nextra's is dropped so there is one
+            navigation system on the page rather than two stacked. */}
+        <SiteNavbar />
         <DocsBar />
         <Layout
           navbar={null}
@@ -28,7 +29,7 @@ export default async function DocsLayout({ children }: { children: ReactNode }) 
              nothing is stored yet. */
           nextThemes={{ attribute: "class", defaultTheme: "light", disableTransitionOnChange: true }}
           pageMap={pageMap}
-          footer={<></>}
+          footer={<DocsFooter />}
           editLink={null}
           feedback={{ content: null }}
           darkMode={false}

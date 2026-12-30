@@ -19,7 +19,7 @@ const COLUMNS = [
   {
     title: "Components",
     links: [
-      { label: "Navbar", href: "/docs/navbar" },
+      { label: "Effort Slider", href: "/docs/effort-slider" },
       { label: "Socials", href: "/docs/socials" },
       { label: "Weather Widget", href: "/docs/weather-widget" },
     ],

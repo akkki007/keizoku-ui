@@ -93,7 +93,7 @@ docs/KEIZOKU.md       this document
 src/styles/keizoku.css   the full token scale — colour, type, motion;
                          the optional theme registry item is generated from it
 src/components/ui/       installable primitives (socials, mode-toggle)
-src/components/block/    installable composed components (navbar)
+src/components/block/    installable composed components (widgets, sections)
 src/content/             the MDX docs, served at /docs
 scripts/registry.ts      generates public/r/*.json from the two folders above
 skills/                  the nine craft skills, with taste dials reset
@@ -119,12 +119,12 @@ The hero's motion does not show in a screenshot. On load the headline rises word
 Components install into a consumer's project through the shadcn CLI, as source they own:
 
 ```bash
-npx shadcn@latest add "https://keizoku.akkki.tech/r/navbar.json"
+npx shadcn@latest add "https://keizoku.akkki.tech/r/socials.json"
 ```
 
 `scripts/registry.ts` generates one manifest per `.tsx` file in `src/components/ui/` and `src/components/block/`, following each file's imports through the TypeScript AST. The docs page for a component loads the same manifest, so its documented source and its installed source cannot differ.
 
-**Components carry no palette.** They are written against shadcn's semantic names — `background`, `foreground`, `border`, `muted`, `primary` — so an installed component reads the host project's colours rather than importing Keizoku's. The only CSS a component ships is six motion variables. This is the one place the library's identity is deliberately *not* enforced: a navbar in someone else's product should look like their navbar, and the taste that survives the swap is the structural part — the drawn rules, the label gutter, the framed surface, the radius contrast.
+**Components carry no palette.** They are written against shadcn's semantic names — `background`, `foreground`, `border`, `muted`, `primary` — so an installed component reads the host project's colours rather than importing Keizoku's. The only CSS a component ships is six motion variables. This is the one place the library's identity is deliberately *not* enforced: a component in someone else's product should look like part of it, and the taste that survives the swap is the structural part — the drawn rules, the label gutter, the framed surface, the radius contrast.
 
 Keizoku's own values ship separately, as a `registry:theme` item generated from `src/styles/keizoku.css`:
 

@@ -14,11 +14,11 @@ holding its source, the files it imports, and the npm packages it needs.
 
 ## Add a component
 
-<CLICommand componentName="navbar" />
+<CLICommand componentName="socials" />
 
 Or by name, once the registry is in `components.json`:
 
-<CodeBlock code="npx shadcn@latest add @keizoku/navbar" />
+<CodeBlock code="npx shadcn@latest add @keizoku/socials" />
 
 The CLI writes the component to your `components` alias, writes each imported
 file to its own target — `@/lib/utils`, `@/components/ui/…` — and installs the
@@ -34,7 +34,7 @@ exists without leaving the terminal.
 ## MCP server
 
 The shadcn MCP server lets an AI assistant browse and install from registries
-in natural language — *"add the Keizoku navbar to this project"* — rather than
+in natural language — *"add the Keizoku socials rail to this project"* — rather than
 you copying a URL.
 
 <Step step={1} title="Register the registry">

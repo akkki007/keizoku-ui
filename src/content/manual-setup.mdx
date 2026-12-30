@@ -106,7 +106,7 @@ on install; paste it if you are copying source by hand.
 `clsx` resolves conditional class names; `tailwind-merge` resolves conflicts
 between them, so a `className` prop can override a component's own classes
 instead of fighting them. Components pass position, spacing and colour classes
-through this on purpose — it is what makes `<Navbar className="absolute" />`
+through this on purpose — it is what makes `<Socials className="absolute" />`
 work.
 
 <CodeBlock code="npm install clsx tailwind-merge" />
@@ -120,13 +120,13 @@ export function cn(...inputs: ClassValue[]) {
 
 </Step>
 
-<Step step={5} title="Install the shared runtime" copyText="npm install motion lucide-react">
+<Step step={5} title="Install the shared runtime" copyText="npm install gsap lucide-react">
 
-<CodeBlock code="npm install motion lucide-react" />
+<CodeBlock code="npm install gsap lucide-react" />
 
 | Package | Why |
 | --- | --- |
-| `motion` | clip wipes and travelling rules; only components that animate import it |
+| `gsap` | timelines and eased movement; only components that animate import it |
 | `lucide-react` | icons, at 1.5px stroke to match the hairline weight |
 
 Individual components may pull one more — `next-themes` for `ModeToggle`, for

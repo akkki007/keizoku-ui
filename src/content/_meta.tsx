@@ -14,11 +14,6 @@ const meta = {
     title: "Theming",
   },
   theming: "Theming",
-  "---3": {
-    type: "separator",
-    title: "Navigation",
-  },
-  navbar: "Navbar",
   "---4": {
     type: "separator",
     title: "Links & Media",

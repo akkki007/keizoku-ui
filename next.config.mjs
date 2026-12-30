@@ -17,6 +17,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The Navbar component was withdrawn.
+      { source: "/docs/navbar", destination: "/docs/introduction", permanent: true },
       {
         // /docs has no page of its own. Redirecting here rather than inside
         // the catch-all keeps it working under `dynamicParams: false`, which

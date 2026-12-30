@@ -15,7 +15,7 @@ export function DocsBar() {
   const open = useMenu();
 
   return (
-    <div className="sticky top-14 z-30 bg-background md:hidden">
+    <div className="sticky top-[var(--nextra-navbar-height)] z-30 bg-background md:hidden">
       <div className="relative flex h-[var(--docs-bar-height)] items-center gap-3 px-4">
         <div
           aria-hidden

@@ -43,6 +43,273 @@
   .landing-swim {
     animation: landing-swim 26s linear infinite;
   }
+
+  /* ── Hero ── */
+
+  /* Rules are drawn, by a pen that does not ease. */
+  .hero-draw {
+    transform-origin: 0 0;
+    animation: hero-draw var(--k-dur-draw) var(--k-ease-draw) backwards;
+  }
+  .hero-arc {
+    stroke-dasharray: 1;
+    animation: hero-arc 1100ms var(--k-ease-draw) backwards;
+  }
+  .hero-node {
+    animation: hero-appear 1ms 320ms backwards;
+  }
+
+  /* Then something runs along them now and then. */
+  .hero-spark {
+    display: block;
+    animation: hero-spark 14s linear 2s infinite backwards;
+  }
+  .hero-orbit {
+    display: block;
+    animation: hero-orbit 18s linear 3s infinite backwards;
+  }
+  .hero-star {
+    animation: hero-star 5s steps(1, end) infinite;
+  }
+
+  .hero-letter {
+    animation: hero-letter 560ms var(--k-ease-travel) var(--wait) backwards;
+  }
+
+  /* Opens a rib at a time, as the word before it arrives. */
+  .hero-unfold {
+    transform-origin: 50% 100%;
+    animation: hero-unfold 360ms steps(4, end) 520ms backwards;
+  }
+
+  /* Carried up by the blocks as they fill. */
+  .hero-ride {
+    animation: hero-ride 680ms var(--k-ease-travel) backwards;
+  }
+  .hero-blink {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hero-blink 5.3s steps(1, end) infinite;
+  }
+
+  .hero-sway {
+    transform-origin: 50% 0;
+    animation: hero-sway 5s ease-in-out infinite alternate;
+  }
+  .hero-flame {
+    animation: hero-flame 3.7s steps(1, end) infinite;
+  }
+  .hero-windows {
+    animation:
+      landing-rise 480ms var(--k-ease-travel) 560ms both,
+      hero-windows 9s steps(1, end) infinite;
+  }
+
+  .group:is(:hover, :focus-visible) .hero-rain {
+    animation: hero-rain 480ms steps(4, end) infinite;
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+}
+
+/* These two only ever travel, so there is nothing to show at rest. */
+.hero-spark,
+.hero-orbit {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Things nearer the eye move further. */
+  .hero-lean {
+    translate: calc(var(--lean, 0) * var(--depth)) 0;
+    transition: translate 400ms ease-out;
+  }
+
+  .hero-letter {
+    transform: translateY(var(--lift, 0em));
+    transition: transform var(--k-dur-3) ease-out;
+  }
+}
+
+/* Turned over at once, and back in four steps. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-cell {
+    transition: background-color 900ms steps(4, end);
+  }
+  .hero-cell:hover {
+    background-color: var(--flip);
+    transition-duration: 0s;
+  }
+}
+
+.hero-flame {
+  --flame: #ffdc85;
+}
+.hero-windows {
+  --window: #ffdc85;
+}
+
+/* Light in three flat rings. */
+.hero-glow {
+  background: radial-gradient(
+    closest-side,
+    rgb(255 175 2 / 0.2) 0 36%,
+    rgb(255 175 2 / 0.1) 36% 66%,
+    rgb(255 175 2 / 0.05) 66% 100%
+  );
+}
+
+@keyframes hero-draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes hero-arc {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hero-appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes hero-spark {
+  from {
+    top: -4px;
+  }
+  24%,
+  to {
+    top: 100%;
+  }
+}
+
+/* Only this much of the circle is on the page. */
+@keyframes hero-orbit {
+  from {
+    rotate: 32deg;
+  }
+  40%,
+  to {
+    rotate: 92deg;
+  }
+}
+
+@keyframes hero-star {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.3;
+  }
+}
+
+/* The clip keeps pace with the travel, so a letter comes up from behind its
+   own baseline. */
+@keyframes hero-letter {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-20% -20% 100% -20%);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+
+@keyframes hero-unfold {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes hero-ride {
+  from {
+    translate: 0 calc(var(--col) * 2.3);
+  }
+}
+
+@keyframes hero-blink {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  62% {
+    scale: 1 0.5;
+  }
+  65% {
+    scale: 1 1;
+  }
+  92% {
+    scale: 1 0.5;
+  }
+  95% {
+    scale: 1 1;
+  }
+}
+
+@keyframes hero-sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes hero-flame {
+  0%,
+  100% {
+    --flame: #ffdc85;
+  }
+  46% {
+    --flame: #ffcf5c;
+  }
+  52% {
+    --flame: #ffdc85;
+  }
+  57% {
+    --flame: #ffcf5c;
+  }
+  66% {
+    --flame: #ffdc85;
+  }
+}
+
+@keyframes hero-windows {
+  0%,
+  100% {
+    --window: #ffdc85;
+  }
+  64% {
+    --window: #1767cf;
+  }
+  80% {
+    --window: #ffdc85;
+  }
+}
+
+@keyframes hero-rain {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 14px;
+  }
 }
 
 @keyframes landing-rise {
